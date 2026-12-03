@@ -37,6 +37,17 @@
 
 在 Claude Code 開 preview「tool-library」（port 4178）。
 
-## 放上網路
+## 網址
 
-和美食地圖一樣放 GitHub Pages：把這個資料夾推到一個公開 repo，開啟 Pages（main 分支根目錄）。repo 裡只有程式和預載清單，你之後自己加的工具只存在裝置上。
+**https://wangcianyan.github.io/tool-library/**
+
+用手機開這個網址，再「加到主畫面」（Android Chrome：選單 → 安裝應用程式；iPhone Safari：分享 → 加入主畫面），就會像 App 一樣出現在桌面。
+
+## 更新網站
+
+放在 GitHub Pages（repo `WangCianyan/tool-library`，main 分支根目錄）。改完檔案：
+
+1. 改了 `index.html` 等檔案，記得把 `sw.js` 的 `VERSION` 加一
+2. `git commit` 後 `git push`，一兩分鐘後網站就會更新
+
+repo 是公開的，裡面只有程式和預載清單；你之後自己加的工具只存在裝置上，不會進 repo。
