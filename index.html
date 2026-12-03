@@ -1,0 +1,1496 @@
+<!doctype html>
+<html lang="zh-Hant" data-theme="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>工具庫</title>
+<meta name="description" content="收藏好用的開源工具和網站，手機電腦都能用">
+<meta name="theme-color" content="#f4f4f1">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%234f46e5'/%3E%3Crect x='14' y='14' width='16' height='16' rx='4' fill='white'/%3E%3Crect x='34' y='14' width='16' height='16' rx='4' fill='%23fbbf24'/%3E%3Crect x='14' y='34' width='16' height='16' rx='4' fill='white'/%3E%3Crect x='34' y='34' width='16' height='16' rx='4' fill='white'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="工具庫">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<style>
+:root{
+  --bg:#f4f4f1;--surface:#fff;--surface2:#efeee9;--text:#1c1c1e;--muted:#6c6b66;--border:#e2e1db;
+  --accent:#4f46e5;--accent-ink:#fff;--accent-soft:#ecebfd;--danger:#c0392b;
+  --good:#2f7d5b;--good-soft:#e2f2ea;--warn:#a5650c;--warn-soft:#f8eedb;
+  --shadow:0 1px 2px rgba(20,20,30,.04),0 6px 20px rgba(20,20,30,.05);
+  --tile-l:93%;--tile-ink-l:34%;--dot-l:55%;color-scheme:light;
+}
+:root[data-theme="dark"]{
+  --bg:#121214;--surface:#1b1b1f;--surface2:#26262b;--text:#ececef;--muted:#9b9ba3;--border:#2e2e34;
+  --accent:#8b8cf8;--accent-ink:#121214;--accent-soft:#26264a;--danger:#ef8070;
+  --good:#6cc79c;--good-soft:#1c3329;--warn:#e3b25e;--warn-soft:#382b14;
+  --shadow:0 1px 2px rgba(0,0,0,.3);--tile-l:23%;--tile-ink-l:80%;--dot-l:62%;color-scheme:dark;
+}
+@media (prefers-color-scheme:dark){
+  :root[data-theme="auto"]{
+    --bg:#121214;--surface:#1b1b1f;--surface2:#26262b;--text:#ececef;--muted:#9b9ba3;--border:#2e2e34;
+    --accent:#8b8cf8;--accent-ink:#121214;--accent-soft:#26264a;--danger:#ef8070;
+    --good:#6cc79c;--good-soft:#1c3329;--warn:#e3b25e;--warn-soft:#382b14;
+    --shadow:0 1px 2px rgba(0,0,0,.3);--tile-l:23%;--tile-ink-l:80%;--dot-l:62%;color-scheme:dark;
+  }
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html:has(dialog[open]){overflow:hidden}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.6 system-ui,-apple-system,"Segoe UI","PingFang TC","Microsoft JhengHei","Noto Sans TC",sans-serif;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,p{margin:0}
+h1{font-size:24px;font-weight:700;line-height:1.3}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--accent)}
+mark{background:color-mix(in srgb,var(--accent) 24%,transparent);color:inherit;border-radius:3px;padding:0 1px}
+.num{font-variant-numeric:tabular-nums}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+.min0{min-width:0}
+.ell{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sp{flex:1}
+svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.logo{width:26px;height:26px;flex:none}
+
+/* 版面 */
+.app{display:grid;grid-template-columns:236px minmax(0,1fr);min-height:100vh}
+#side{position:sticky;top:0;height:100vh;overflow:auto;padding:20px 12px;border-right:1px solid var(--border);display:flex;flex-direction:column;gap:2px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px;padding:2px 10px 18px}
+.nav{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:10px;color:var(--muted);text-decoration:none;font-weight:500;border:0;background:none;width:100%;text-align:left;min-height:38px}
+.nav:hover{background:var(--surface2);color:var(--text)}
+.nav.on{background:var(--accent-soft);color:var(--accent)}
+.nav .n{margin-left:auto;font-size:12px;font-variant-numeric:tabular-nums;opacity:.8}
+.dot{width:10px;height:10px;border-radius:4px;background:hsl(var(--h) var(--s) var(--dot-l));flex:none;display:inline-block}
+.nav .dot{margin:0 4px}
+.side-h{font-size:12px;color:var(--muted);padding:16px 10px 6px;font-weight:600;letter-spacing:.04em}
+.side-sp{flex:1;min-height:16px}
+#main{padding:28px 32px 80px;min-width:0;max-width:1260px;width:100%}
+.mtop{display:none}
+.head{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.head .cnt{color:var(--muted);font-size:15px;font-weight:500}
+
+/* 控制項 */
+.btn{border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:10px;padding:0 14px;min-height:40px;font-weight:500;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none}
+.btn:hover{background:var(--surface2)}
+.btn svg.i{width:16px;height:16px}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.primary:hover{filter:brightness(1.07)}
+.btn.danger{color:var(--danger)}
+.btn.ghost{border-color:transparent;background:none}
+.btn.ghost:hover{background:var(--surface2)}
+.btn.sm{min-height:34px;padding:0 10px;font-size:14px}
+.btn.on{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+.btn.on svg.i{fill:currentColor}
+.btn:disabled{opacity:.5;cursor:default;filter:none}
+.ico{border:0;background:none;color:var(--muted);width:36px;height:36px;border-radius:10px;display:inline-grid;place-items:center;flex:none;padding:0;text-decoration:none}
+.ico:hover{background:var(--surface2);color:var(--text)}
+.ico svg.i{width:20px;height:20px}
+.lnk{border:0;background:none;color:var(--accent);padding:0;font:inherit;display:inline-flex;align-items:center;gap:6px;text-align:left}
+.lnk:hover{text-decoration:underline}
+.seg{display:inline-flex;background:var(--surface2);border-radius:10px;padding:3px;gap:2px;flex-wrap:wrap}
+.seg button{border:0;background:none;border-radius:8px;padding:4px 12px;color:var(--muted);font-weight:500;min-height:30px;display:inline-flex;align-items:center;gap:4px}
+.seg button.on{background:var(--surface);color:var(--text);box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.seg.icon button{padding:4px 8px}
+.input{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:8px 12px;min-height:42px;width:100%;outline:none;font-size:15px}
+.input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.input.sm{min-height:34px;padding:4px 10px;font-size:14px;width:auto}
+textarea.input{resize:vertical;line-height:1.6}
+select.input{padding-right:28px}
+label.f,div.f{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--muted);font-weight:500}
+label.f.inline{flex-direction:row;align-items:center}
+label.ck{display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-size:14px}
+input[type=checkbox]{accent-color:var(--accent);width:17px;height:17px;flex:none}
+
+.search{display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:0 6px 0 12px;min-height:46px;box-shadow:var(--shadow);color:var(--muted)}
+.search:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.search input{flex:1;border:0;outline:0;background:none;min-width:0;font-size:15.5px;height:44px;color:var(--text)}
+.search input::-webkit-search-cancel-button{display:none}
+.search kbd{font:12px ui-monospace,Consolas,monospace;color:var(--muted);border:1px solid var(--border);border-bottom-width:2px;border-radius:6px;padding:1px 7px;margin-right:6px}
+.bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:14px 0 16px}
+.bar .lnk{font-size:14px}
+.chips{display:none;gap:8px;overflow-x:auto;scrollbar-width:none;margin:10px -14px 0;padding:2px 14px 2px}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--border);background:var(--surface);border-radius:99px;padding:5px 12px;font-size:14px;font-weight:500;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;min-height:34px}
+.chip.on{background:var(--text);color:var(--bg);border-color:var(--text)}
+.chip .n{font-size:12px;opacity:.6}
+.chip svg.i{width:15px;height:15px}
+
+/* 卡片 */
+.sec{margin-bottom:24px}
+.sec-h{font-size:14px;font-weight:600;display:flex;align-items:center;gap:8px;margin:0 2px 10px}
+.sec-h svg.i{width:15px;height:15px;color:var(--accent)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(272px,1fr));gap:14px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:14px 12px 8px 14px;display:flex;flex-direction:column;gap:8px;cursor:pointer;box-shadow:var(--shadow);min-width:0;transition:border-color .15s}
+.card:hover{border-color:color-mix(in srgb,var(--accent) 45%,var(--border))}
+.card:focus-visible,.row:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.c-top{display:flex;align-items:center;gap:11px;min-width:0}
+.c-ttl{flex:1;min-width:0}
+.c-ttl h3{font-size:15.5px;font-weight:650;line-height:1.35;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dom{display:block;font-size:12px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-decoration:none}
+a.dom:hover{color:var(--accent)}
+.desc{font-size:13.5px;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.55;min-height:3.1em}
+.c-foot{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:auto;min-height:34px}
+.st,.bd{font-size:12px;border-radius:99px;padding:1px 8px;white-space:nowrap;line-height:1.6}
+.st-use{background:var(--good-soft);color:var(--good)}
+.st-try{background:var(--warn-soft);color:var(--warn)}
+.st-done{background:var(--surface2);color:var(--muted)}
+.bd{border:1px solid var(--border);color:var(--muted)}
+.tg{font-size:12px;color:var(--muted);white-space:nowrap}
+.stars{display:inline-flex;align-items:center;gap:3px;font-size:12px;color:var(--muted)}
+.stars svg.i,.gh svg.i{width:13px;height:13px;fill:#e3a008;stroke:none}
+.go{margin-left:auto;width:34px;height:34px;display:grid;place-items:center;border-radius:9px;color:var(--muted);flex:none}
+.go:hover{background:var(--accent-soft);color:var(--accent)}
+.go svg.i{width:17px;height:17px}
+.pin svg.i{width:18px;height:18px}
+.pin.on{color:var(--accent)}
+.pin.on svg.i{fill:currentColor}
+@media (hover:hover){.card .pin:not(.on){opacity:0}.card:hover .pin,.card:focus-within .pin{opacity:1}}
+.tile{--s:65%;width:40px;height:40px;border-radius:11px;display:grid;place-items:center;font-weight:700;font-size:17px;flex:none;background:hsl(var(--h) var(--s) var(--tile-l));color:hsl(var(--h) var(--s) var(--tile-ink-l));line-height:1}
+.tile.lg{width:50px;height:50px;font-size:22px;border-radius:14px}
+
+/* 清單模式 */
+.rows{background:var(--surface);border:1px solid var(--border);border-radius:14px;overflow:hidden;box-shadow:var(--shadow)}
+.row{display:grid;grid-template-columns:34px minmax(140px,1fr) minmax(0,2fr) auto 34px;align-items:center;gap:12px;padding:7px 10px 7px 12px;border-top:1px solid var(--border);cursor:pointer}
+.row:first-child{border-top:0}
+.row:hover{background:var(--surface2)}
+.row .tile{width:34px;height:34px;font-size:15px;border-radius:9px}
+.r-main b{display:flex;align-items:center;gap:5px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.r-main b svg.i{width:13px;height:13px;color:var(--accent);fill:currentColor}
+.r-main small{display:block;font-size:12px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.r-desc{font-size:13.5px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+.empty{text-align:center;color:var(--muted);padding:56px 16px}
+.empty p{margin-bottom:6px}
+.empty .btns{justify-content:center;margin-top:16px}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+
+/* 對話框 */
+dialog{border:0;padding:0;background:var(--surface);color:var(--text);border-radius:18px;width:min(580px,calc(100vw - 32px));max-width:none;max-height:min(88vh,940px);box-shadow:0 24px 70px rgba(0,0,0,.28);overflow:hidden}
+dialog.wide{width:min(740px,calc(100vw - 32px))}
+dialog[open]{display:flex;flex-direction:column;animation:pop .16s ease-out}
+@keyframes pop{from{transform:translateY(14px)}}
+@media (prefers-reduced-motion:reduce){dialog[open]{animation:none}}
+dialog::backdrop{background:rgba(12,12,20,.45)}
+.dlg-in{display:flex;flex-direction:column;min-height:0;flex:1;margin:0}
+.dlg-h{display:flex;align-items:center;gap:12px;padding:16px 14px 14px 20px;border-bottom:1px solid var(--border)}
+.dlg-h h2{font-size:18px;line-height:1.35;flex:1;min-width:0;overflow-wrap:anywhere}
+.dlg-b{padding:16px 20px 18px;overflow:auto;flex:1;min-height:0;display:flex;flex-direction:column;gap:14px}
+.dlg-f{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:12px 16px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--border)}
+.inrow{display:flex;gap:6px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.hint{font-size:13px;color:var(--muted);margin-top:-8px;overflow-wrap:anywhere}
+.hint:empty{display:none}
+.hint.warn{color:var(--warn)}
+.tagpick{display:flex;flex-wrap:wrap;gap:6px;margin-top:-6px}
+.tagpick button,.tg-b{border:1px dashed var(--border);background:none;border-radius:99px;padding:1px 10px;font-size:13px;color:var(--muted)}
+.tagpick button:hover,.tg-b:hover{border-color:var(--accent);color:var(--accent)}
+.tg-b{border-style:solid;color:var(--text);margin:0 4px 4px 0}
+.d-title{display:flex;align-items:center;gap:12px;flex:1;min-width:0}
+.d-title h2{flex:none}
+.d-desc{font-size:15px;line-height:1.7}
+.d-ctl{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.d-meta{display:grid;grid-template-columns:auto 1fr;gap:7px 18px;margin:0;font-size:14px}
+.d-meta dt{color:var(--muted)}
+.d-meta dd{margin:0;min-width:0;overflow-wrap:anywhere}
+.gh{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:13px;color:var(--muted);background:var(--surface2);border-radius:10px;padding:8px 12px}
+.gh span{display:inline-flex;align-items:center;gap:4px}
+.gh .lnk{margin-left:auto;font-size:13px}
+.gh .warn{color:var(--warn)}
+.d-note-h{font-size:13px;color:var(--muted);font-weight:600;margin-bottom:6px}
+.note{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.75;background:var(--surface2);border-radius:10px;padding:10px 12px;font-size:14px}
+code{font-family:ui-monospace,Consolas,monospace;font-size:.9em;background:color-mix(in srgb,var(--text) 9%,transparent);border-radius:5px;padding:1px 5px}
+.pick{display:flex;flex-direction:column;border:1px solid var(--border);border-radius:12px}
+.pick-g{font-size:13px;font-weight:600;padding:7px 12px;background:var(--surface2);display:flex;gap:8px;align-items:center;position:sticky;top:-16px;z-index:1}
+.pick-g:first-child{border-radius:12px 12px 0 0}
+.pick-it{display:flex;gap:10px;align-items:center;padding:8px 12px;border-top:1px solid var(--border);cursor:pointer}
+.pick-g+.pick-it{border-top:0}
+.pick-it b{display:block;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pick-it small{display:block;color:var(--muted);font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pick-it.dup{opacity:.5;cursor:default}
+.pick-tools{display:flex;gap:14px;align-items:center;flex-wrap:wrap;font-size:14px}
+.linkbox{font:13px/1.5 ui-monospace,Consolas,monospace;word-break:break-all;height:96px}
+
+/* 設定 */
+.s-head{display:flex}
+.sgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.card.s{cursor:default;padding:18px 20px;gap:12px}
+.card.s:hover{border-color:var(--border)}
+.card.s h2{font-size:16px}
+.card.s>p{font-size:14px;line-height:1.7}
+.opt{display:flex;align-items:center;gap:14px;justify-content:space-between;padding:12px 0 0;border-top:1px solid var(--border)}
+.opt b{font-weight:600;font-size:14.5px}
+.opt p{margin-top:2px}
+.cats{display:flex;flex-direction:column;gap:6px}
+.cat-r{display:flex;align-items:center;gap:8px}
+.cat-r .input{flex:1;min-width:0}
+.cat-r .num{width:28px;text-align:right}
+.cat-r .ico-sp{width:36px;flex:none}
+.bm{cursor:grab;border-style:dashed}
+.foot{margin-top:22px;text-align:center}
+
+.fab{display:none;position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom));width:58px;height:58px;border-radius:50%;border:0;background:var(--accent);color:var(--accent-ink);place-items:center;box-shadow:0 8px 24px color-mix(in srgb,var(--accent) 40%,transparent);z-index:15}
+.fab svg.i{width:26px;height:26px;stroke-width:2.2}
+#toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:var(--text);color:var(--bg);padding:9px 10px 9px 18px;border-radius:99px;font-size:14px;opacity:0;pointer-events:none;transition:.2s;z-index:60;max-width:92vw;display:flex;align-items:center;gap:12px}
+#toast:not(:has(button)){padding-right:18px}
+#toast.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+#toast button{border:0;background:color-mix(in srgb,var(--bg) 18%,transparent);color:inherit;border-radius:99px;padding:3px 12px;font-weight:600}
+
+@media (max-width:899px){
+  .app{display:block}
+  #side{display:none}
+  #main{padding:0 14px calc(100px + env(safe-area-inset-bottom))}
+  .mtop{display:flex;align-items:center;gap:6px;padding:calc(12px + env(safe-area-inset-top)) 0 4px}
+  .mtop .brand{padding:0;flex:1}
+  body[data-route="settings"] .mtop{display:none}
+  .home-head{display:none}
+  .sticky{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0 4px;margin:0 -14px;padding-inline:14px}
+  .chips{display:flex}
+  .fab{display:grid}
+  body[data-route="settings"] .fab{display:none}
+  .add-d,.search kbd{display:none}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
+  .bar{margin:10px 0 12px;gap:8px}
+  .row{grid-template-columns:34px minmax(0,1fr) auto 34px}
+  .r-desc{display:none}
+  .sgrid{grid-template-columns:minmax(0,1fr)}
+  .s-head{padding-top:calc(12px + env(safe-area-inset-top))}
+  #toast{bottom:calc(92px + env(safe-area-inset-bottom))}
+  h1{font-size:22px}
+}
+@media (max-width:640px){
+  dialog,dialog.wide{width:100vw;max-height:92vh;margin:auto 0 0;border-radius:18px 18px 0 0}
+  .two{grid-template-columns:minmax(0,1fr)}
+  .opt{flex-wrap:wrap}
+  .detail .dlg-f .btn.primary{flex:1 0 100%;min-height:46px}
+  .detail .dlg-f .btn:not(.primary):not(.ghost){flex:1;padding:0 8px}
+  .detail .dlg-f .sp{display:none}
+}
+@media (pointer:coarse){.input,.search input{font-size:16px}}
+</style>
+</head>
+<body data-route="home">
+<div class="app">
+  <aside id="side" aria-label="分類"></aside>
+  <main id="main">
+    <header class="mtop">
+      <div class="brand" id="mBrand"></div>
+      <span id="mInstall"></span>
+      <a class="ico" href="#/settings" aria-label="設定與同步" id="mGear"></a>
+    </header>
+    <section id="home">
+      <div class="head home-head"><h1 id="title">全部工具</h1><span class="cnt num" id="cnt"></span><span class="sp"></span><button class="btn primary add-d" data-act="new" id="addBtn"></button></div>
+      <div class="sticky">
+        <label class="search" id="searchBox"><span id="searchIco"></span><input id="q" type="search" placeholder="搜尋名稱、說明、標籤、筆記…" autocomplete="off" enterkeyhint="search" aria-label="搜尋工具"><kbd title="按 / 開始搜尋">/</kbd></label>
+        <nav class="chips" id="chips" aria-label="分類"></nav>
+      </div>
+      <div class="bar">
+        <div class="seg" id="stSeg" role="group" aria-label="狀態篩選"></div>
+        <span class="muted small num" id="cntM"></span>
+        <button class="lnk" data-act="clearF" id="clearF" hidden>清除篩選</button>
+        <span class="sp"></span>
+        <select class="input sm" id="sort" aria-label="排序">
+          <option value="smart">智慧排序</option>
+          <option value="added">最近加入</option>
+          <option value="opens">最常開啟</option>
+          <option value="name">名稱</option>
+          <option value="stars">GitHub 星數</option>
+        </select>
+        <div class="seg icon" id="viewSeg" role="group" aria-label="顯示方式"></div>
+      </div>
+      <div id="list"></div>
+    </section>
+    <section id="settings" hidden></section>
+  </main>
+</div>
+<button class="fab" data-act="new" aria-label="新增工具" id="fab"></button>
+<dialog id="dlg" aria-label="工具"></dialog>
+<input type="file" id="fileIn" hidden>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+'use strict';
+/* ========== 預載資料：之前用過、找過的工具 ========== */
+const KEY = 'toollib.v1', SEED_DATE = '2026-12-03';
+const CATS0 = [
+  {id:'dev', name:'開發工具', h:215},
+  {id:'ai', name:'AI 與機器學習', h:262},
+  {id:'aitool', name:'AI 工具', h:295},
+  {id:'media', name:'影音多媒體', h:335},
+  {id:'sys', name:'系統與硬體', h:24},
+  {id:'web', name:'網頁與地圖', h:178},
+  {id:'data', name:'資料與財經', h:145},
+  {id:'sec', name:'資安練習', h:4},
+  {id:'learn', name:'學習資源', h:44},
+  {id:'mine', name:'我的作品', h:198},
+  {id:'misc', name:'未分類', h:220, s:0}
+];
+const SEED = [
+  {id:'s-uv', name:'uv', url:'https://github.com/astral-sh/uv', cat:'dev', kind:'oss', status:'use', pin:1, tags:['Python','套件管理'],
+   desc:'超快的 Python 版本與套件管理器：裝 Python、建虛擬環境、鎖版本一次搞定。',
+   note:'這台電腦的 PATH 沒有 python，一律用 uv 跑。\n常用：`uv run --no-project --python 3.12 腳本.py`', src:'所有 Python 專案'},
+  {id:'s-docker', name:'Docker Desktop', url:'https://www.docker.com/products/docker-desktop/', cat:'dev', kind:'app', status:'use', tags:['容器','部署'],
+   desc:'把程式連同環境打包成 image，搬到哪台電腦跑起來都一樣。',
+   note:'Docker 教材、yolo-compare-docker、資安靶機都靠它。Windows 用 WSL2 後端。', src:'Docker 教材'},
+  {id:'s-gh', name:'GitHub CLI', url:'https://cli.github.com', cat:'dev', kind:'oss', status:'use', tags:['Git','GitHub'],
+   desc:'在終端機建 repo、推送、開 PR、看 CI。', note:'登入失效時：`gh auth login --web`', src:'美食地圖部署'},
+  {id:'s-pages', name:'GitHub Pages', url:'https://pages.github.com', cat:'dev', kind:'web', status:'use', tags:['架站','免費'],
+   desc:'免費架靜態網站，git push 就上線。', note:'美食地圖、比價網站都放這裡。免費方案 repo 要公開，個人資料不要放進 repo。', src:'美食地圖'},
+  {id:'s-pyinstaller', name:'PyInstaller', url:'https://pyinstaller.org', cat:'dev', kind:'oss', status:'done', tags:['Python','打包'],
+   desc:'把 Python 程式打包成雙擊就能用的 exe。', note:'MD 轉檔工具用 `build.py` 呼叫它重新打包。', src:'MD 轉檔工具'},
+  {id:'s-claude-code', name:'Claude Code', url:'https://claude.com/claude-code', cat:'aitool', kind:'app', status:'use', pin:1, tags:['AI','寫程式'],
+   desc:'會自己讀檔、改程式、跑指令的 AI 程式助理。', note:'美食地圖、AI 集團、資安教材、這個工具庫都是用它做的。', src:'日常使用'},
+  {id:'s-ultralytics', name:'Ultralytics YOLO', url:'https://github.com/ultralytics/ultralytics', cat:'ai', kind:'oss', status:'use', tags:['YOLO','物件偵測','PyTorch'],
+   desc:'YOLOv5／v8／11 官方套件：訓練、驗證、匯出物件偵測模型。', note:'yolo-compare：在 PASCAL VOC 上用相同條件比較 n、s 版本。', src:'YOLO 版本比較'},
+  {id:'s-yolov12', name:'YOLOv12', url:'https://github.com/sunsmarterjie/yolov12', cat:'ai', kind:'oss', status:'done', tags:['YOLO','論文'],
+   desc:'以注意力機制為核心的即時物件偵測器（NeurIPS 2025）。', note:'論文 arXiv:2502.12524。', src:'期末報告 YOLO12'},
+  {id:'s-yolo-master', name:'YOLO-Master', url:'https://github.com/Tencent/YOLO-Master', cat:'ai', kind:'oss', status:'try', tags:['YOLO','論文','MoE'],
+   desc:'騰訊 CVPR 2026 論文的官方程式：用 MoE 和專門化 Transformer 加速即時偵測。', note:'授權 AGPL-3.0。', src:'YOLO 版本差異研究'},
+  {id:'s-roboflow', name:'Roboflow Universe', url:'https://universe.roboflow.com', cat:'ai', kind:'web', status:'done', tags:['資料集','標註'],
+   desc:'大量公開的電腦視覺資料集和預訓練模型，可以直接匯出 YOLO 格式。', note:'', src:'深度學習期末專題'},
+  {id:'s-ffmpeg', name:'FFmpeg', url:'https://ffmpeg.org', cat:'media', kind:'oss', status:'use', tags:['影片','轉檔'],
+   desc:'影音轉檔、剪接、合成的萬用指令工具。', note:'AI 短影音用 npm 的 ffmpeg-static 合成畫面、旁白和配樂。', src:'AI 短影音'},
+  {id:'s-msedge-tts', name:'MsEdgeTTS', url:'https://github.com/Migushthe2nd/MsEdgeTTS', cat:'media', kind:'oss', status:'use', tags:['配音','TTS','Node.js'],
+   desc:'用 Edge「大聲朗讀」的免費語音合成，產生自然的中文旁白。', note:'npm 套件名是 `msedge-tts`。', src:'AI 短影音'},
+  {id:'s-opencc', name:'opencc-js', url:'https://github.com/nk2028/opencc-js', cat:'media', kind:'oss', status:'use', tags:['繁簡轉換','Node.js'],
+   desc:'OpenCC 的 JavaScript 版，繁簡轉換含台灣用詞。', note:'短影音一次輸出繁體版（YouTube、IG）和簡體版（抖音）。', src:'AI 短影音'},
+  {id:'s-napi-canvas', name:'@napi-rs/canvas', url:'https://github.com/Brooooooklyn/canvas', cat:'media', kind:'oss', status:'use', tags:['繪圖','Node.js'],
+   desc:'不用裝任何相依套件的高效能 Canvas，在 Node.js 畫影片畫面和封面。', note:'', src:'AI 短影音'},
+  {id:'s-hwinfo', name:'HWiNFO', url:'https://www.hwinfo.com', cat:'sys', kind:'app', status:'use', tags:['硬體監控','溫度'],
+   desc:'最完整的硬體感測器監控：溫度、電壓、風扇、功耗。', note:'設定要勾「共用記憶體支援」，自己做的電腦即時監測才讀得到；免費版每 12 小時要重勾一次。', src:'電腦即時監測'},
+  {id:'s-lhm', name:'LibreHardwareMonitor', url:'https://github.com/LibreHardwareMonitor/LibreHardwareMonitor', cat:'sys', kind:'oss', status:'try', tags:['硬體監控','.NET'],
+   desc:'開源的硬體感測器程式和函式庫，自己寫的工具可以直接讀數值。', note:'可以讓電腦即時監測不必再開 HWiNFO，但要用系統管理員權限執行。', src:'HWiNFO 溫度檢查'},
+  {id:'s-leaflet', name:'Leaflet', url:'https://leafletjs.com', cat:'web', kind:'oss', status:'use', tags:['地圖','JavaScript'],
+   desc:'輕巧好用的互動地圖函式庫。', note:'美食地圖的地圖、圖釘、群聚都是它。', src:'美食地圖'},
+  {id:'s-nlsc', name:'國土測繪中心 電子地圖', url:'https://maps.nlsc.gov.tw', cat:'web', kind:'web', status:'use', tags:['地圖','台灣','開放資料'],
+   desc:'台灣官方的免費底圖，不用 API 金鑰。', note:'CARTO 圖磚現在要金鑰，美食地圖改用 NLSC 的 EMAP 圖層。', src:'美食地圖'},
+  {id:'s-lwcharts', name:'Lightweight Charts', url:'https://github.com/tradingview/lightweight-charts', cat:'web', kind:'oss', status:'use', tags:['圖表','K 線','JavaScript'],
+   desc:'TradingView 出的輕量 K 線圖、走勢圖函式庫。', note:'', src:'台股投研公司'},
+  {id:'s-finmind', name:'FinMind', url:'https://finmindtrade.com', cat:'data', kind:'oss', status:'use', tags:['台股','API'],
+   desc:'開源的台股資料 API：股價、財報、籌碼、新聞。', note:'GitHub：FinMind/FinMind。', src:'台股投研公司'},
+  {id:'s-twse-api', name:'證交所 OpenAPI', url:'https://openapi.twse.com.tw', cat:'data', kind:'web', status:'use', tags:['台股','開放資料'],
+   desc:'臺灣證券交易所官方的開放資料 API。', note:'', src:'台股投研公司'},
+  {id:'s-mops', name:'公開資訊觀測站', url:'https://mops.twse.com.tw', cat:'data', kind:'web', status:'use', tags:['台股','財報'],
+   desc:'上市櫃公司的財報、重大訊息、股東會資料。', note:'', src:'台股投研公司'},
+  {id:'s-tpex', name:'櫃買中心', url:'https://www.tpex.org.tw', cat:'data', kind:'web', status:'done', tags:['台股'],
+   desc:'上櫃股票的行情、統計和公告。', note:'', src:'台股投研公司'},
+  {id:'s-overthewire', name:'OverTheWire', url:'https://overthewire.org', cat:'sec', kind:'web', status:'try', tags:['CTF','Linux','免費'],
+   desc:'Bandit 闖關學 Linux，資安新手的第一站。', note:'對應資安教材第 01 章。', src:'資安教材'},
+  {id:'s-picoctf', name:'picoCTF', url:'https://picoctf.org', cat:'sec', kind:'web', status:'try', tags:['CTF','免費'],
+   desc:'卡內基美隆大學辦的 CTF，題目分級清楚，picoGym 長期開放練習。', note:'', src:'資安教材'},
+  {id:'s-pwncollege', name:'pwn.college', url:'https://pwn.college', cat:'sec', kind:'web', status:'try', tags:['二進位','Linux','免費'],
+   desc:'亞利桑那州立大學的課程，從 Linux 一路學到漏洞利用。', note:'', src:'資安教材'},
+  {id:'s-tryhackme', name:'TryHackMe', url:'https://tryhackme.com', cat:'sec', kind:'web', status:'try', tags:['靶機','新手'],
+   desc:'有引導的資安學習路徑，免費房間就夠前期用。', note:'', src:'資安教材'},
+  {id:'s-cryptohack', name:'CryptoHack', url:'https://cryptohack.org', cat:'sec', kind:'web', status:'try', tags:['密碼學','免費'],
+   desc:'最好的密碼學練習平台，從編碼一路到橢圓曲線。', note:'對應資安教材第 04 章。', src:'資安教材'},
+  {id:'s-portswigger', name:'PortSwigger Web Security Academy', url:'https://portswigger.net/web-security', cat:'sec', kind:'web', status:'try', tags:['Web 安全','免費'],
+   desc:'Burp Suite 原廠的免費 Web 安全課程和實驗室，業界公認最好。', note:'', src:'資安教材'},
+  {id:'s-htb', name:'Hack The Box', url:'https://www.hackthebox.com', cat:'sec', kind:'web', status:'try', tags:['靶機'],
+   desc:'難度較高的靶機平台；Academy 的課程文字很扎實。', note:'', src:'資安教材'},
+  {id:'s-juiceshop', name:'OWASP Juice Shop', url:'https://owasp.org/www-project-juice-shop/', cat:'sec', kind:'oss', status:'try', tags:['Web 安全','Docker'],
+   desc:'充滿漏洞的現代購物網站，用 Docker 在自己電腦跑來練習。', note:'', src:'資安教材'},
+  {id:'s-cyberdefenders', name:'CyberDefenders', url:'https://cyberdefenders.org', cat:'sec', kind:'web', status:'try', tags:['藍隊','鑑識'],
+   desc:'藍隊鑑識題：給你封包、記憶體映像、日誌來調查。', note:'', src:'資安教材'},
+  {id:'s-gandalf', name:'Gandalf', url:'https://gandalf.lakera.ai', cat:'sec', kind:'web', status:'try', tags:['AI 安全','提示注入'],
+   desc:'Lakera 的提示注入闖關遊戲，想辦法騙 AI 說出密碼。', note:'', src:'資安教材'},
+  {id:'s-ctftime', name:'CTFtime', url:'https://ctftime.org', cat:'sec', kind:'web', status:'try', tags:['CTF','比賽'],
+   desc:'全世界 CTF 比賽的行事曆和戰隊排名。', note:'', src:'資安教材'},
+  {id:'s-cyberchef', name:'CyberChef', url:'https://gchq.github.io/CyberChef/', cat:'sec', kind:'oss', status:'try', tags:['編碼','加解密'],
+   desc:'英國 GCHQ 開源的資料處理瑞士刀：編碼、解碼、加解密、格式轉換。', note:'在瀏覽器裡跑，資料不會上傳。', src:'資安教材'},
+  {id:'s-gtfobins', name:'GTFOBins', url:'https://gtfobins.github.io', cat:'sec', kind:'web', status:'try', tags:['Linux','提權'],
+   desc:'Linux 指令被拿來提權、繞過限制的手法速查表。', note:'', src:'資安教材'},
+  {id:'s-wireshark', name:'Wireshark', url:'https://www.wireshark.org', cat:'sec', kind:'oss', status:'try', tags:['封包分析'],
+   desc:'最常用的圖形化封包分析工具。', note:'資安教材第 02 章要用，還沒安裝。', src:'資安教材'},
+  {id:'s-nmap', name:'Nmap', url:'https://nmap.org', cat:'sec', kind:'oss', status:'try', tags:['掃描','網路'],
+   desc:'網路探測和連接埠掃描。', note:'只能掃自己的機器或有授權的平台。', src:'資安教材'},
+  {id:'s-scapy', name:'Scapy', url:'https://scapy.net', cat:'sec', kind:'oss', status:'done', tags:['Python','封包'],
+   desc:'用 Python 組封包、送封包、讀寫 pcap。', note:'資安教材第 02 章的 5 道封包題就是用它產生的。', src:'資安教材'},
+  {id:'s-kali', name:'Kali Linux', url:'https://www.kali.org', cat:'sec', kind:'oss', status:'try', tags:['Linux','滲透測試'],
+   desc:'內建數百種資安工具的 Linux 發行版。', note:'資安教材第 09 章之後才需要，裝在 VirtualBox 或 VMware。', src:'資安教材'},
+  {id:'s-nod', name:'n8n Nod', url:'https://github.com/n8n-io/nod', cat:'aitool', kind:'oss', status:'try', tags:['AI 代理','本機'],
+   desc:'裝在自己電腦的開源 AI 代理，能在網站上幫你追發票、取消試用，動作前會先問。',
+   note:'權限很高（能控制瀏覽器、讀 Gmail）。預設會把使用資料分享給 n8n，要到設定關掉。Windows 版還是預覽版。', src:'AI 集團雷達 2026-12-02'},
+  {id:'s-obsidian-skills', name:'obsidian-skills', url:'https://github.com/obsidianmd/obsidian-skills', cat:'aitool', kind:'oss', status:'try', tags:['Claude Code','筆記','技能'],
+   desc:'Obsidian 官方的技能包，讓 Claude Code 等 AI 代理會讀寫你的筆記庫。', note:'', src:'AI 集團雷達 2026-12-02'},
+  {id:'s-last30days', name:'last30days-skill', url:'https://github.com/mvanhorn/last30days-skill', cat:'aitool', kind:'oss', status:'try', tags:['Claude Code','研究','技能'],
+   desc:'AI 代理技能：彙整一個主題近 30 天在 Reddit、X、YouTube、HN 的討論。', note:'查詢內容會送到外部服務。', src:'AI 集團雷達 2026-12-02'},
+  {id:'s-voicecursor', name:'Voice Cursor', url:'https://voicecursor.ai', cat:'aitool', kind:'web', status:'try', tags:['語音輸入'],
+   desc:'用說的寫出排好版的文字、改稿、寫 Email，中英夾雜也可以。', note:'不是開源，在雲端處理，機密文件別用。', src:'AI 集團雷達 2026-12-02'},
+  {id:'s-olumino', name:'Olumino', url:'https://olumino.app', cat:'learn', kind:'web', status:'try', tags:['筆記','記憶卡'],
+   desc:'Markdown 筆記加間隔重複記憶卡，可以匯入 Anki。', note:'不是開源。卡片和筆記免費，跨裝置同步要付費。', src:'AI 集團雷達 2026-12-02'},
+  {id:'s-dragdropmath', name:'DragDropMath', url:'https://dragdropmath.com', cat:'learn', kind:'oss', status:'try', tags:['數學'],
+   desc:'用拖曳符號化簡式子、解方程式，只允許數學上合法的步驟。', note:'MIT 開源，不用帳號。', src:'AI 集團雷達 2026-12-02'},
+  {id:'s-kanly', name:'Kanly', url:'https://p.migdal.pl/kanly/', cat:'learn', kind:'oss', status:'try', tags:['日文','漢字'],
+   desc:'從部件拆解學日文漢字，懂中文的人特別好上手。', note:'不用帳號，可以安裝成 PWA。', src:'AI 集團雷達 2026-12-02'},
+  {id:'s-vim-manual', name:'The Mouseless Vim Manual', url:'http://themouseless.dev/vim/', cat:'learn', kind:'web', status:'try', tags:['Vim','編輯器'],
+   desc:'作者花 4 年寫的免費 Vim 完整手冊。', note:'', src:'AI 集團雷達 2026-12-02'},
+  {id:'s-foodmap', name:'我的美食地圖', url:'https://wangcianyan.github.io/food-map/', cat:'mine', kind:'web', status:'use', pin:1, tags:['PWA','地圖'],
+   desc:'自己做的美食地圖：記錄想吃、吃過和評分，資料只存在裝置上。', note:'', src:'自己做的'}
+];
+const KIND = {oss:'開源', web:'網站', app:'軟體'};
+const STATUS = {use:'常用', try:'想試', done:'試過'};
+const HUES = [90, 120, 160, 240, 280, 315, 350, 60, 10, 190, 230, 300];
+
+/* ========== 小工具 ========== */
+const $ = (s, r=document) => r.querySelector(s);
+const $$ = (s, r=document) => [...r.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad = n => String(n).padStart(2,'0');
+const today = (d=new Date()) => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2,7);
+const fmtK = n => n >= 1e6 ? (n/1e6).toFixed(1).replace(/\.0$/,'') + 'M' : n >= 1e4 ? Math.round(n/1e3) + 'k' : n >= 1e3 ? (n/1e3).toFixed(1).replace(/\.0$/,'') + 'k' : String(n);
+const coarse = matchMedia('(pointer:coarse)').matches;
+const isIOS = () => /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const isStandalone = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+
+const SVG = p => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
+const I = {
+  search: SVG('<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>'),
+  plus: SVG('<path d="M12 5v14M5 12h14"/>'),
+  pin: SVG('<path d="M9 3.5h6l-1 6.5 3 3v1.5H7V13l3-3z"/><path d="M12 14.5V21"/>'),
+  ext: SVG('<path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>'),
+  star: SVG('<path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3 6.4 20.2l1.1-6.2L3 9.6l6.2-.9z"/>'),
+  grid: SVG('<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>'),
+  list: SVG('<path d="M9 6h11M9 12h11M9 18h11"/><path d="M4.5 6h.01M4.5 12h.01M4.5 18h.01"/>'),
+  gear: SVG('<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>'),
+  all: SVG('<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/>'),
+  clock: SVG('<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>'),
+  x: SVG('<path d="M6 6l12 12M18 6L6 18"/>'),
+  copy: SVG('<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/>'),
+  share: SVG('<path d="M12 3v12"/><path d="M8 7l4-4 4 4"/><path d="M5 12v7a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7"/>'),
+  edit: SVG('<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>'),
+  trash: SVG('<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>'),
+  back: SVG('<path d="M15 5l-7 7 7 7"/>'),
+  down: SVG('<path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M5 20h14"/>'),
+  up: SVG('<path d="M12 20V9"/><path d="M7 14l5-5 5 5"/><path d="M5 4h14"/>'),
+  link: SVG('<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>')
+};
+const LOGO = '<svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#4f46e5"/><rect x="14" y="14" width="16" height="16" rx="4" fill="#fff"/><rect x="34" y="14" width="16" height="16" rx="4" fill="#fbbf24"/><rect x="14" y="34" width="16" height="16" rx="4" fill="#fff"/><rect x="34" y="34" width="16" height="16" rx="4" fill="#fff"/></svg>';
+
+function fixUrl(u){
+  u = String(u || '').trim();
+  if (!u) return '';
+  if (!/^[a-z][a-z0-9+.-]*:/i.test(u)) u = 'https://' + u.replace(/^\/+/, '');
+  try {
+    const x = new URL(u);
+    if ((x.protocol !== 'http:' && x.protocol !== 'https:') || !x.hostname.includes('.') && x.hostname !== 'localhost') return '';
+    return x.href;
+  } catch(e){ return ''; }
+}
+function normUrl(u){
+  try { const x = new URL(u); return (x.host.replace(/^www\./,'') + x.pathname.replace(/\/+$/,'') + x.search).toLowerCase(); }
+  catch(e){ return String(u).toLowerCase(); }
+}
+function prettyUrl(u){
+  try { const x = new URL(u); return decodeURI((x.host.replace(/^www\./,'') + x.pathname).replace(/\/$/,'')); }
+  catch(e){ return String(u); }
+}
+const GH_RESERVED = ['orgs','topics','features','marketplace','settings','about','pricing','sponsors','collections','trending','search','explore','login','signup','notifications','new'];
+function ghRepo(u){
+  try {
+    const x = new URL(u);
+    if (x.hostname !== 'github.com' && x.hostname !== 'www.github.com') return null;
+    const [o, r] = x.pathname.split('/').filter(Boolean);
+    if (!o || !r || GH_RESERVED.includes(o.toLowerCase())) return null;
+    return o + '/' + r.replace(/\.git$/,'');
+  } catch(e){ return null; }
+}
+function nameFromUrl(u){
+  const repo = ghRepo(u);
+  if (repo) return repo.split('/')[1];
+  try {
+    let h = new URL(u).hostname.replace(/^www\./,'');
+    h = h.replace(/\.(com|org|net|gov|edu|co|ac|idv)\.[a-z]{2}$/i, '').replace(/\.[a-z0-9-]+$/i, '');
+    const last = h.split('.').pop() || h;
+    return last.charAt(0).toUpperCase() + last.slice(1);
+  } catch(e){ return ''; }
+}
+const initial = n => ([...String(n || '').replace(/^[@#.\-_\s]+/, '')][0] || '?').toUpperCase();
+function splitTags(s){ return [...new Set(String(s || '').split(/[,，、;；]/).map(x => x.trim().replace(/^#/, '').slice(0,30)).filter(Boolean))].slice(0,20); }
+function ago(ts){
+  if (!ts) return '—';
+  const d = Math.floor((new Date(today()) - new Date(today(new Date(ts)))) / 864e5);
+  return d <= 0 ? '今天' : d === 1 ? '昨天' : d < 30 ? `${d} 天前` : today(new Date(ts));
+}
+
+/* ========== 資料 ========== */
+function cleanTool(t){
+  if (!t || typeof t !== 'object') return null;
+  const url = fixUrl(t.url);
+  if (!url) return null;
+  const s = (v, n=4000) => typeof v === 'string' ? v.slice(0, n) : '';
+  const gh = t.gh && typeof t.gh === 'object' ? {
+    stars: Math.max(0, Number(t.gh.stars) || 0), lang: s(t.gh.lang, 40), lic: s(t.gh.lic, 40),
+    pushed: s(t.gh.pushed, 10), archived: !!t.gh.archived, at: Number(t.gh.at) || 0
+  } : null;
+  return {
+    id: s(t.id, 60) || uid(),
+    name: s(t.name, 120).trim() || nameFromUrl(url),
+    url, desc: s(t.desc, 500).trim(), cat: s(t.cat, 60) || 'misc',
+    kind: KIND[t.kind] ? t.kind : (ghRepo(url) ? 'oss' : 'web'),
+    status: STATUS[t.status] ? t.status : '',
+    pin: !!t.pin,
+    tags: Array.isArray(t.tags) ? splitTags(t.tags.filter(x => typeof x === 'string').join(',')) : [],
+    note: s(t.note), src: s(t.src, 120).trim(),
+    added: /^\d{4}-\d{2}-\d{2}$/.test(t.added) ? t.added : today(),
+    updated: Number(t.updated) || Date.now(),
+    opens: Math.max(0, Math.floor(Number(t.opens) || 0)),
+    lastOpen: Number(t.lastOpen) || 0,
+    gh
+  };
+}
+function fresh(withSeed=true){
+  return {
+    v: 1,
+    tools: withSeed ? SEED.map(x => cleanTool({...x, added: SEED_DATE, updated: 1})) : [],
+    cats: CATS0.map(c => ({...c, u: 1})),
+    deleted: {},
+    prefs: {theme:'auto', view:'grid', sort:'smart', lastBackup:''}
+  };
+}
+function cleanState(raw){
+  const s = fresh(false);
+  s.cats = [];
+  if (Array.isArray(raw.cats)) for (const c of raw.cats){
+    if (c && typeof c.id === 'string' && typeof c.name === 'string' && !s.cats.some(x => x.id === c.id))
+      s.cats.push({id: c.id.slice(0,60), name: c.name.slice(0,30).trim() || '未命名', h: Number.isFinite(+c.h) ? +c.h % 360 : 220, ...(c.s === 0 ? {s:0} : {}), u: Number(c.u) || 1});
+  }
+  if (Array.isArray(raw.tools)) for (const t of raw.tools){
+    const c = cleanTool(t);
+    if (c && !s.tools.some(x => x.id === c.id)) s.tools.push(c);
+  }
+  if (raw.deleted && typeof raw.deleted === 'object'){
+    const old = Date.now() - 365 * 864e5;
+    for (const [k, v] of Object.entries(raw.deleted)) if (Number(v) > old) s.deleted[k] = Number(v);
+  }
+  const p = raw.prefs || {};
+  if (['auto','light','dark'].includes(p.theme)) s.prefs.theme = p.theme;
+  if (['grid','list'].includes(p.view)) s.prefs.view = p.view;
+  if (SORTS[p.sort]) s.prefs.sort = p.sort;
+  if (typeof p.lastBackup === 'string') s.prefs.lastBackup = p.lastBackup.slice(0,10);
+  ensureCats(s);
+  return s;
+}
+function ensureCats(s){
+  if (!s.cats.some(c => c.id === 'misc')) s.cats.push({...CATS0.find(c => c.id === 'misc'), u: 1});
+  for (const t of s.tools) if (!s.cats.some(c => c.id === t.cat)){
+    const base = CATS0.find(c => c.id === t.cat);
+    s.cats.push(base ? {...base, u: 1} : {id: t.cat, name: t.cat.slice(0,30), h: nextHue(s), u: 1});
+  }
+  // 「未分類」固定排最後
+  s.cats.sort((a, b) => (a.id === 'misc') - (b.id === 'misc'));
+}
+function nextHue(s){ const used = new Set(s.cats.map(c => c.h)); return HUES.find(h => !used.has(h)) ?? Math.floor(Math.random()*360); }
+function load(){
+  let raw = null;
+  try { raw = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch(e){}
+  return raw && typeof raw === 'object' ? cleanState(raw) : fresh(true);
+}
+let saveWarned = false;
+function save(){
+  try { localStorage.setItem(KEY, JSON.stringify(S)); }
+  catch(e){ if (!saveWarned){ saveWarned = true; toast('沒辦法儲存：瀏覽器空間不足或禁止儲存'); } }
+}
+const SORTS = {
+  smart: (a, b) => (b.pin - a.pin) || (rank(a) - rank(b)) || (b.opens - a.opens) || a.name.localeCompare(b.name, 'zh-Hant'),
+  added: (a, b) => b.added.localeCompare(a.added) || (b.updated - a.updated),
+  opens: (a, b) => (b.opens - a.opens) || (b.lastOpen - a.lastOpen) || a.name.localeCompare(b.name, 'zh-Hant'),
+  name: (a, b) => a.name.localeCompare(b.name, 'zh-Hant'),
+  stars: (a, b) => ((b.gh ? b.gh.stars : -1) - (a.gh ? a.gh.stars : -1)) || a.name.localeCompare(b.name, 'zh-Hant')
+};
+const rank = t => ({use:0, try:1, done:2})[t.status] ?? 3;
+
+let S = load();
+const UI = {q:'', cat:'all', status:'all'};
+let route = 'home';
+const byId = id => S.tools.find(t => t.id === id);
+const cat = id => S.cats.find(c => c.id === id) || S.cats.find(c => c.id === 'misc');
+const hs = c => `--h:${c.h};--s:${c.s === 0 ? 0 : 65}%`;
+const tile = (t, size='') => `<span class="tile ${size}" style="${hs(cat(t.cat))}" aria-hidden="true">${esc(initial(t.name))}</span>`;
+
+/* ========== 合併（同步、匯入共用） ========== */
+function mergeIn(raw){
+  const inc = cleanState(raw);
+  let added = 0, updated = 0;
+  for (const c of inc.cats){
+    const L = S.cats.find(x => x.id === c.id);
+    if (!L) S.cats.push(c);
+    else if (c.u > L.u){ L.name = c.name; L.u = c.u; }
+  }
+  for (const [id, ts] of Object.entries(inc.deleted)) S.deleted[id] = Math.max(S.deleted[id] || 0, ts);
+  for (const t of inc.tools){
+    if ((S.deleted[t.id] || 0) >= t.updated) continue;
+    let L = byId(t.id);
+    if (!L) L = S.tools.find(x => normUrl(x.url) === normUrl(t.url));
+    if (!L){ S.tools.push(t); added++; continue; }
+    const opens = Math.max(L.opens, t.opens), lastOpen = Math.max(L.lastOpen, t.lastOpen);
+    const gh = (t.gh && (!L.gh || t.gh.at > L.gh.at)) ? t.gh : L.gh;
+    if (t.updated > L.updated){ Object.assign(L, t, {id: L.id}); updated++; }
+    Object.assign(L, {opens, lastOpen, gh});
+  }
+  const before = S.tools.length;
+  S.tools = S.tools.filter(t => !((S.deleted[t.id] || 0) >= t.updated));
+  ensureCats(S); save();
+  return {added, updated, removed: before - S.tools.length};
+}
+function exportPayload(){ return {app:'tool-library', v:1, exported: new Date().toISOString(), tools:S.tools, cats:S.cats, deleted:S.deleted}; }
+
+/* ========== 搜尋 ========== */
+const tokens = q => String(q || '').toLowerCase().split(/\s+/).filter(Boolean);
+function hay(t){ return [t.name, t.desc, t.tags.join(' '), t.note, prettyUrl(t.url), cat(t.cat).name, t.src, KIND[t.kind], STATUS[t.status] || ''].join('\n').toLowerCase(); }
+function score(t, toks){
+  const n = t.name.toLowerCase(), tg = t.tags.join(' ').toLowerCase(), d = t.desc.toLowerCase();
+  let s = 0;
+  for (const k of toks) s += n.startsWith(k) ? 8 : n.includes(k) ? 5 : tg.includes(k) ? 3 : d.includes(k) ? 2 : 1;
+  return s;
+}
+function hl(text, toks){
+  text = String(text || '');
+  if (!toks.length) return esc(text);
+  const low = text.toLowerCase();
+  if (low.length !== text.length) return esc(text);
+  const m = new Array(text.length).fill(false);
+  for (const k of toks){ let i = low.indexOf(k); while (i >= 0){ for (let j = i; j < i + k.length; j++) m[j] = true; i = low.indexOf(k, i + k.length); } }
+  let out = '', cur = false, buf = '';
+  for (let i = 0; i < text.length; i++){
+    if (m[i] !== cur){ out += cur ? `<mark>${esc(buf)}</mark>` : esc(buf); buf = ''; cur = m[i]; }
+    buf += text[i];
+  }
+  return out + (cur ? `<mark>${esc(buf)}</mark>` : esc(buf));
+}
+function filtered(toks){
+  let list = S.tools;
+  if (UI.cat === 'pin') list = list.filter(t => t.pin);
+  else if (UI.cat === 'recent') list = list.filter(t => t.lastOpen);
+  else if (UI.cat !== 'all') list = list.filter(t => t.cat === UI.cat);
+  if (UI.status !== 'all') list = list.filter(t => t.status === UI.status);
+  if (toks.length) list = list.filter(t => { const h = hay(t); return toks.every(k => h.includes(k)); });
+  list = [...list];
+  if (UI.cat === 'recent') list.sort((a, b) => b.lastOpen - a.lastOpen);
+  else if (toks.length && S.prefs.sort === 'smart') list.sort((a, b) => (score(b, toks) - score(a, toks)) || SORTS.smart(a, b));
+  else list.sort(SORTS[S.prefs.sort]);
+  return list;
+}
+
+/* ========== 畫面：主頁 ========== */
+function viewName(){
+  if (UI.cat === 'all') return '全部工具';
+  if (UI.cat === 'pin') return '釘選';
+  if (UI.cat === 'recent') return '最近開啟';
+  return cat(UI.cat).name;
+}
+function card(t, toks){
+  return `<article class="card" data-act="detail" data-id="${esc(t.id)}" tabindex="0" aria-label="${esc(t.name)}">
+    <div class="c-top">${tile(t)}
+      <div class="c-ttl"><h3>${hl(t.name, toks)}</h3><span class="dom">${hl(prettyUrl(t.url), toks)}</span></div>
+      <button class="ico pin${t.pin ? ' on' : ''}" data-act="pin" data-id="${esc(t.id)}" aria-label="${t.pin ? '取消釘選' : '釘選'} ${esc(t.name)}" aria-pressed="${t.pin}">${I.pin}</button>
+    </div>
+    <p class="desc">${t.desc ? hl(t.desc, toks) : '<span style="opacity:.7">（還沒有說明）</span>'}</p>
+    <div class="c-foot">
+      ${t.status ? `<span class="st st-${t.status}">${STATUS[t.status]}</span>` : ''}
+      <span class="bd">${KIND[t.kind]}</span>
+      ${t.tags.slice(0,2).map(x => `<span class="tg">#${hl(x, toks)}</span>`).join('')}
+      ${t.gh && t.gh.stars ? `<span class="stars" title="GitHub 星數 ${t.gh.stars.toLocaleString()}">${I.star}${fmtK(t.gh.stars)}</span>` : ''}
+      <a class="go" href="${esc(t.url)}" target="_blank" rel="noopener noreferrer" data-act="open" data-id="${esc(t.id)}" aria-label="開啟 ${esc(t.name)}" title="開啟網站">${I.ext}</a>
+    </div>
+  </article>`;
+}
+function row(t, toks){
+  return `<div class="row" data-act="detail" data-id="${esc(t.id)}" tabindex="0" aria-label="${esc(t.name)}">${tile(t)}
+    <div class="r-main min0"><b>${hl(t.name, toks)}${t.pin ? I.pin : ''}</b><small>${hl(prettyUrl(t.url), toks)}</small></div>
+    <div class="r-desc">${hl(t.desc, toks)}</div>
+    ${t.status ? `<span class="st st-${t.status}">${STATUS[t.status]}</span>` : '<span></span>'}
+    <a class="go" href="${esc(t.url)}" target="_blank" rel="noopener noreferrer" data-act="open" data-id="${esc(t.id)}" aria-label="開啟 ${esc(t.name)}" title="開啟網站">${I.ext}</a>
+  </div>`;
+}
+function itemsHtml(list, toks){
+  const one = S.prefs.view === 'list' ? row : card;
+  return `<div class="${S.prefs.view === 'list' ? 'rows' : 'grid'}">${list.map(t => one(t, toks)).join('')}</div>`;
+}
+function renderHome(){
+  const toks = tokens(UI.q), list = filtered(toks);
+  $('#title').textContent = viewName();
+  $('#cnt').textContent = list.length;
+  $('#cntM').textContent = `${list.length} 個`;
+  $('#clearF').hidden = !(UI.q || UI.status !== 'all' || UI.cat !== 'all');
+  $('#sort').value = S.prefs.sort;
+  $('#stSeg').innerHTML = [['all','全部'],['use','常用'],['try','想試'],['done','試過']].map(([k, l]) =>
+    `<button class="${UI.status === k ? 'on' : ''}" data-act="st" data-v="${k}" aria-pressed="${UI.status === k}">${l}</button>`).join('');
+  $('#viewSeg').innerHTML = [['grid', I.grid, '卡片'], ['list', I.list, '清單']].map(([k, ic, l]) =>
+    `<button class="${S.prefs.view === k ? 'on' : ''}" data-act="view" data-v="${k}" aria-label="${l}" title="${l}" aria-pressed="${S.prefs.view === k}">${ic}</button>`).join('');
+  renderChips();
+  const L = $('#list');
+  if (!S.tools.length){
+    L.innerHTML = `<div class="empty"><p style="font-size:17px;color:var(--text)">工具庫是空的</p><p>可以還原整理好的清單、從瀏覽器書籤匯入，或自己新增。</p>
+      <div class="btns"><button class="btn primary" data-act="restore">還原預載清單</button><button class="btn" data-act="importBm">匯入書籤</button><button class="btn" data-act="new">新增工具</button></div></div>`;
+    return;
+  }
+  if (!list.length){
+    L.innerHTML = `<div class="empty"><p>${UI.q ? `找不到「${esc(UI.q)}」` : UI.cat === 'recent' ? '還沒有開啟過任何工具' : '這裡還沒有工具'}</p>
+      <div class="btns">${UI.q ? `<button class="btn primary" data-act="newQ">新增「${esc(UI.q.slice(0,20))}」</button>` : ''}<button class="btn" data-act="clearF">清除篩選</button></div></div>`;
+    return;
+  }
+  if (UI.cat === 'all' && !toks.length && S.prefs.sort === 'smart'){
+    const secs = [];
+    const pins = list.filter(t => t.pin);
+    if (pins.length) secs.push(['釘選', null, pins]);
+    for (const c of S.cats){ const ts = list.filter(t => !t.pin && t.cat === c.id); if (ts.length) secs.push([c.name, c, ts]); }
+    L.innerHTML = secs.map(([n, c, ts]) => `<section class="sec"><h2 class="sec-h">${c ? `<i class="dot" style="${hs(c)}"></i>` : I.pin}${esc(n)} <span class="muted num">${ts.length}</span></h2>${itemsHtml(ts, toks)}</section>`).join('');
+  } else L.innerHTML = itemsHtml(list, toks);
+}
+function navItems(){
+  const cnt = {};
+  for (const t of S.tools) cnt[t.cat] = (cnt[t.cat] || 0) + 1;
+  return {
+    fixed: [['all', I.all, '全部工具', S.tools.length], ['pin', I.pin, '釘選', S.tools.filter(t => t.pin).length], ['recent', I.clock, '最近開啟', S.tools.filter(t => t.lastOpen).length]],
+    cats: S.cats.filter(c => cnt[c.id] || c.id !== 'misc').map(c => [c, cnt[c.id] || 0])
+  };
+}
+function renderSide(){
+  const {fixed, cats} = navItems(), home = route === 'home';
+  $('#side').innerHTML = `<div class="brand">${LOGO}<span>工具庫</span></div>
+    ${fixed.map(([k, ic, l, n]) => `<button class="nav${home && UI.cat === k ? ' on' : ''}" data-act="cat" data-v="${k}">${ic}<span>${l}</span><span class="n">${n}</span></button>`).join('')}
+    <div class="side-h">分類</div>
+    ${cats.map(([c, n]) => `<button class="nav${home && UI.cat === c.id ? ' on' : ''}" data-act="cat" data-v="${esc(c.id)}"><i class="dot" style="${hs(c)}"></i><span class="ell">${esc(c.name)}</span><span class="n">${n}</span></button>`).join('')}
+    <div class="side-sp"></div>
+    ${installEvt ? `<button class="nav" data-act="install">${I.down}<span>安裝成 App</span></button>` : ''}
+    <a class="nav${route === 'settings' ? ' on' : ''}" href="#/settings">${I.gear}<span>設定與同步</span></a>`;
+  $('#mInstall').innerHTML = installEvt ? `<button class="btn sm" data-act="install">${I.down}安裝</button>` : '';
+}
+function renderChips(){
+  const {fixed, cats} = navItems();
+  $('#chips').innerHTML = fixed.filter(([k, , , n]) => k === 'all' || n).map(([k, ic, l, n]) => `<button class="chip${UI.cat === k ? ' on' : ''}" data-act="cat" data-v="${k}">${k === 'all' ? '' : ic}${l === '全部工具' ? '全部' : l}<span class="n num">${n}</span></button>`).join('')
+    + cats.filter(([, n]) => n).map(([c, n]) => `<button class="chip${UI.cat === c.id ? ' on' : ''}" data-act="cat" data-v="${esc(c.id)}"><i class="dot" style="${hs(c)}"></i>${esc(c.name)}<span class="n num">${n}</span></button>`).join('');
+  const on = $('#chips .chip.on');
+  if (on && on.scrollIntoView) on.scrollIntoView({block:'nearest', inline:'nearest'});
+}
+function setCat(v){
+  UI.cat = v;
+  if (route !== 'home'){ location.hash = '#/'; return; }
+  renderSide(); renderHome(); window.scrollTo(0, 0);
+}
+function refresh(){ renderSide(); if (route === 'home') renderHome(); else renderSettings(); }
+
+/* ========== 對話框 ========== */
+const dlg = $('#dlg');
+let dlgPushed = false, backPending = false, afterClose = null;
+function openDlg(html, cls=''){
+  dlg.className = cls;
+  dlg.innerHTML = html;
+  if (!dlg.open){
+    dlg.showModal();
+    try { history.pushState({dlg:1}, ''); dlgPushed = true; } catch(e){}
+  }
+  dlg.scrollTop = 0;
+}
+// 關閉後要換頁的動作放在 then：等「返回上一頁」完成才執行，避免被拉回原頁
+function closeDlg(then){
+  if (!dlg.open){ if (then) then(); return; }
+  afterClose = then || null;
+  dlg.close();
+}
+function runAfterClose(){ const f = afterClose; afterClose = null; if (f) f(); }
+dlg.addEventListener('close', () => {
+  dlg.innerHTML = '';
+  if (dlgPushed){ dlgPushed = false; backPending = true; history.back(); }
+  else runAfterClose();
+});
+dlg.addEventListener('click', e => { if (e.target === dlg) closeDlg(); });
+window.addEventListener('popstate', () => {
+  if (backPending){ backPending = false; runAfterClose(); return; }
+  if (dlg.open){ dlgPushed = false; dlg.close(); }
+});
+const dlgHead = (title, extra='') => `<div class="dlg-h">${extra || `<h2>${title}</h2>`}<button type="button" class="ico" data-act="close" aria-label="關閉">${I.x}</button></div>`;
+
+function noteHtml(s){
+  return esc(s).replace(/`([^`\n]+)`/g, '<code>$1</code>')
+    .replace(/https?:\/\/[^\s<]+/g, m => `<a href="${m}" target="_blank" rel="noopener noreferrer">${m}</a>`);
+}
+function openDetail(id){
+  const t = byId(id);
+  if (!t) return;
+  const c = cat(t.cat), repo = ghRepo(t.url), gh = t.gh;
+  openDlg(`<div class="dlg-in">
+    ${dlgHead('', `<div class="d-title">${tile(t, 'lg')}<div class="min0"><h2>${esc(t.name)}</h2><a class="dom" href="${esc(t.url)}" target="_blank" rel="noopener noreferrer" data-act="open" data-id="${esc(t.id)}">${esc(prettyUrl(t.url))}</a></div></div>`)}
+    <div class="dlg-b">
+      ${t.desc ? `<p class="d-desc">${esc(t.desc)}</p>` : ''}
+      <div class="d-ctl">
+        <div class="seg" role="group" aria-label="狀態">${Object.entries(STATUS).map(([k, l]) => `<button type="button" class="${t.status === k ? 'on' : ''}" data-act="setStatus" data-id="${esc(t.id)}" data-v="${k}" aria-pressed="${t.status === k}">${l}</button>`).join('')}</div>
+        <button type="button" class="btn sm${t.pin ? ' on' : ''}" data-act="pin" data-id="${esc(t.id)}" aria-pressed="${t.pin}">${I.pin}${t.pin ? '已釘選' : '釘選'}</button>
+      </div>
+      <dl class="d-meta">
+        <dt>分類</dt><dd><button class="lnk" data-act="goCat" data-v="${esc(c.id)}"><i class="dot" style="${hs(c)}"></i>${esc(c.name)}</button></dd>
+        <dt>類型</dt><dd>${KIND[t.kind]}</dd>
+        ${t.tags.length ? `<dt>標籤</dt><dd>${t.tags.map(x => `<button class="tg-b" data-act="tagSearch" data-v="${esc(x)}">#${esc(x)}</button>`).join('')}</dd>` : ''}
+        ${t.src ? `<dt>來源</dt><dd>${esc(t.src)}</dd>` : ''}
+        <dt>加入</dt><dd class="num">${t.added}</dd>
+        <dt>開啟</dt><dd>${t.opens ? `${t.opens} 次・上次 ${ago(t.lastOpen)}` : '還沒從這裡開過'}</dd>
+      </dl>
+      ${repo ? `<div class="gh">${gh ? `<span>${I.star}${gh.stars.toLocaleString()}</span>${gh.lang ? `<span>${esc(gh.lang)}</span>` : ''}${gh.lic ? `<span>${esc(gh.lic)} 授權</span>` : ''}${gh.pushed ? `<span>最近更新 ${esc(gh.pushed)}</span>` : ''}${gh.archived ? '<span class="warn">已封存，不再維護</span>' : ''}` : `<span>GitHub：${esc(repo)}</span>`}
+        <button class="lnk" data-act="ghFetch" data-id="${esc(t.id)}">${gh ? '重新抓取' : '抓星數和授權'}</button></div>` : ''}
+      <div><div class="d-note-h">我的筆記</div>${t.note ? `<div class="note">${noteHtml(t.note)}</div>` : '<p class="muted small">還沒有筆記。按「編輯」寫下用法、常用指令或心得。</p>'}</div>
+    </div>
+    <div class="dlg-f">
+      <a class="btn primary" href="${esc(t.url)}" target="_blank" rel="noopener noreferrer" data-act="open" data-id="${esc(t.id)}">${I.ext}開啟網站</a>
+      <button class="btn" data-act="edit" data-id="${esc(t.id)}">${I.edit}編輯</button>
+      <button class="btn" data-act="copy" data-id="${esc(t.id)}">${I.copy}複製連結</button>
+      ${navigator.share ? `<button class="btn" data-act="share" data-id="${esc(t.id)}">${I.share}分享</button>` : ''}
+      <span class="sp"></span>
+      <button class="btn ghost danger" data-act="del" data-id="${esc(t.id)}" aria-label="刪除" title="刪除">${I.trash}</button>
+    </div></div>`, 'detail');
+}
+
+/* 新增／編輯 */
+let EDIT = null;
+function catOptions(sel){
+  return S.cats.map(c => `<option value="${esc(c.id)}"${c.id === sel ? ' selected' : ''}>${esc(c.name)}</option>`).join('') + '<option value="__new">＋ 新增分類…</option>';
+}
+function segHtml(name, opts, val){
+  return `<input type="hidden" name="${name}" value="${esc(val)}"><div class="seg" role="group">${opts.map(([k, l]) => `<button type="button" class="${val === k ? 'on' : ''}" data-act="segPick" data-for="${name}" data-v="${k}" aria-pressed="${val === k}">${l}</button>`).join('')}</div>`;
+}
+function topTags(){
+  const n = {};
+  for (const t of S.tools) for (const x of t.tags) n[x] = (n[x] || 0) + 1;
+  return Object.entries(n).sort((a, b) => b[1] - a[1]).slice(0, 14).map(x => x[0]);
+}
+function openEdit(id, pre={}){
+  const t = id ? byId(id) : null;
+  const defCat = S.cats.some(c => c.id === UI.cat) ? UI.cat : 'misc';
+  const v = t ? t : Object.assign({name:'', url:'', desc:'', cat:defCat, kind:'web', status:'try', pin:false, tags:[], note:'', src:''}, pre);
+  EDIT = {id: t ? t.id : null, gh: t ? t.gh : null, repo: ghRepo(v.url)};
+  openDlg(`<form class="dlg-in" data-form="edit" novalidate autocomplete="off">
+    ${dlgHead(t ? '編輯工具' : '新增工具')}
+    <div class="dlg-b">
+      <label class="f">網址<span class="inrow"><input class="input" name="url" type="url" inputmode="url" value="${esc(v.url)}" placeholder="https://github.com/…" required${!coarse && !v.url ? ' autofocus' : ''}>${navigator.clipboard && navigator.clipboard.readText ? '<button type="button" class="btn" data-act="pasteUrl">貼上</button>' : ''}</span></label>
+      <p class="hint" id="urlHint"></p>
+      <label class="f">名稱<span class="inrow"><input class="input" name="name" value="${esc(v.name)}" maxlength="120" placeholder="工具名稱"${!coarse && v.url ? ' autofocus' : ''}><button type="button" class="btn" data-act="autofill" title="GitHub 專案會自動抓說明和星數">自動帶入</button></span></label>
+      <label class="f">一句話說明<input class="input" name="desc" value="${esc(v.desc)}" maxlength="500" placeholder="它是做什麼的？"></label>
+      <div class="two">
+        <label class="f">分類<select class="input" name="cat" data-prev="${esc(v.cat)}">${catOptions(v.cat)}</select></label>
+        <div class="f">類型${segHtml('kind', Object.entries(KIND), v.kind)}</div>
+      </div>
+      <div class="f">狀態${segHtml('status', [...Object.entries(STATUS), ['', '不標']], v.status)}</div>
+      <label class="f">標籤<input class="input" name="tags" value="${esc(v.tags.join(', '))}" placeholder="用逗號分開，例如：Python, 免費"></label>
+      <div class="tagpick">${topTags().map(x => `<button type="button" data-act="tagAdd" data-v="${esc(x)}">+ ${esc(x)}</button>`).join('')}</div>
+      <label class="f">我的筆記<textarea class="input" name="note" rows="4" placeholder="怎麼用、常用指令、注意事項…（用 \`反引號\` 包住的字會變成程式碼）">${esc(v.note)}</textarea></label>
+      <label class="f">從哪裡找到<input class="input" name="src" value="${esc(v.src)}" maxlength="120" placeholder="例如：某支影片、同學推薦、Hacker News"></label>
+      <label class="ck"><input type="checkbox" name="pin"${v.pin ? ' checked' : ''}> 釘選到最上面</label>
+    </div>
+    <div class="dlg-f">
+      ${t ? `<button type="button" class="btn ghost danger" data-act="del" data-id="${esc(t.id)}">${I.trash}刪除</button>` : ''}
+      <span class="sp"></span>
+      <button type="button" class="btn" data-act="${t ? 'backDetail' : 'close'}" ${t ? `data-id="${esc(t.id)}"` : ''}>取消</button>
+      <button type="submit" class="btn primary">儲存</button>
+    </div></form>`);
+  const f = $('form[data-form=edit]');
+  checkDup(f);
+  if (!t && v.url && ghRepo(v.url) && !v.desc) autofill(true);
+  if (!coarse) (v.url ? f.elements.name : f.elements.url).focus();
+}
+function setHint(msg, warn=false){ const h = $('#urlHint'); if (h){ h.innerHTML = msg; h.classList.toggle('warn', warn); } }
+function checkDup(f){
+  const url = fixUrl(f.elements.url.value);
+  const dup = url && S.tools.find(x => x.id !== EDIT.id && normUrl(x.url) === normUrl(url));
+  if (dup) setHint(`工具庫裡已經有「${esc(dup.name)}」了。<button type="button" class="lnk" data-act="detail" data-id="${esc(dup.id)}">看看那一筆</button>`, true);
+  else setHint('');
+}
+function urlChanged(input){
+  const f = input.form, repo = ghRepo(fixUrl(input.value));
+  if (repo !== EDIT.repo){ EDIT.gh = null; EDIT.repo = repo; if (repo) setKind(f, 'oss'); }
+  checkDup(f);
+}
+function setKind(f, k){
+  f.elements.kind.value = k;
+  $$('[data-for=kind]', f).forEach(b => { b.classList.toggle('on', b.dataset.v === k); b.setAttribute('aria-pressed', b.dataset.v === k); });
+}
+async function fetchGh(repo){
+  let r;
+  try { r = await fetch('https://api.github.com/repos/' + repo, {headers:{Accept:'application/vnd.github+json'}}); }
+  catch(e){ throw new Error('連不到 GitHub，可能沒有網路'); }
+  if (r.status === 404) throw new Error('GitHub 上找不到這個專案');
+  if (r.status === 403 || r.status === 429) throw new Error('GitHub 暫時限制查詢次數，大約一小時後再試');
+  if (!r.ok) throw new Error('GitHub 回應錯誤 ' + r.status);
+  const j = await r.json();
+  const lic = j.license && j.license.spdx_id && j.license.spdx_id !== 'NOASSERTION' ? j.license.spdx_id : '';
+  return {name: j.name || '', desc: j.description || '', gh: {stars: j.stargazers_count || 0, lang: j.language || '', lic, pushed: (j.pushed_at || '').slice(0,10), archived: !!j.archived, at: Date.now()}};
+}
+async function autofill(silent){
+  const f = $('form[data-form=edit]');
+  if (!f) return;
+  const url = fixUrl(f.elements.url.value);
+  if (!url){ if (!silent) setHint('先輸入網址', true); return; }
+  if (!f.elements.name.value.trim()) f.elements.name.value = nameFromUrl(url);
+  const repo = ghRepo(url);
+  if (!repo){ if (!silent) setHint('只有 GitHub 專案能自動抓說明；其他網站請自己寫一句話說明。'); return; }
+  setKind(f, 'oss');
+  setHint('正在向 GitHub 查詢…');
+  try {
+    const r = await fetchGh(repo);
+    if (!f.isConnected) return;
+    EDIT.gh = r.gh; EDIT.repo = repo;
+    if (!f.elements.desc.value.trim() && r.desc) f.elements.desc.value = r.desc;
+    setHint(`${I.star} ${r.gh.stars.toLocaleString()}${r.gh.lang ? '・' + esc(r.gh.lang) : ''}${r.gh.lic ? '・' + esc(r.gh.lic) : ''}${r.desc ? '　說明是英文的話，可以改成中文' : ''}`);
+  } catch(e){ if (f.isConnected) setHint(esc(e.message), true); }
+}
+function saveEdit(f){
+  const g = n => String(f.elements[n].value || '').trim();
+  const url = fixUrl(g('url'));
+  if (!url){ setHint('請輸入正確的網址，例如 https://example.com', true); f.elements.url.focus(); return; }
+  const data = {
+    name: g('name') || nameFromUrl(url), url, desc: g('desc'),
+    cat: S.cats.some(c => c.id === f.elements.cat.value) ? f.elements.cat.value : 'misc',
+    kind: KIND[f.elements.kind.value] ? f.elements.kind.value : 'web',
+    status: STATUS[f.elements.status.value] ? f.elements.status.value : '',
+    pin: f.elements.pin.checked, tags: splitTags(g('tags')), note: f.elements.note.value.replace(/\s+$/, ''), src: g('src'),
+    updated: Date.now()
+  };
+  let t;
+  if (EDIT.id && (t = byId(EDIT.id))){ Object.assign(t, cleanTool({...t, ...data, gh: EDIT.gh})); toast('已儲存'); }
+  else { t = cleanTool({...data, id: uid(), added: today(), gh: EDIT.gh}); S.tools.push(t); toast(`已加入「${t.name}」`); }
+  delete S.deleted[t.id];
+  save(); closeDlg(); refresh();
+}
+function newCat(){
+  const name = (prompt('新分類的名稱') || '').trim().slice(0, 30);
+  if (!name) return null;
+  const ex = S.cats.find(c => c.name === name);
+  if (ex) return ex;
+  const c = {id: 'c-' + uid(), name, h: nextHue(S), u: Date.now()};
+  S.cats.push(c); ensureCats(S); save(); renderSide();
+  return c;
+}
+function delTool(id){
+  const t = byId(id);
+  if (!t) return;
+  S.tools = S.tools.filter(x => x.id !== id);
+  S.deleted[id] = Date.now();
+  save(); closeDlg(); refresh();
+  toast(`已刪除「${t.name}」`, {label:'復原', fn: () => { delete S.deleted[id]; t.updated = Date.now(); S.tools.push(t); save(); refresh(); }});
+}
+function countOpen(id){
+  const t = byId(id);
+  if (!t) return;
+  t.opens++; t.lastOpen = Date.now(); save();
+  setTimeout(() => { renderSide(); if (route === 'home' && !dlg.open) renderHome(); }, 400);
+}
+
+/* ========== 匯入候選清單（書籤、貼上） ========== */
+let PICK = null;
+function openPicker(items, title, preCheck, src){
+  const have = new Set(S.tools.map(t => normUrl(t.url))), seen = new Set();
+  const list = [];
+  for (const it of items){
+    const k = normUrl(it.url);
+    if (seen.has(k)) continue;
+    seen.add(k);
+    list.push({...it, i: list.length, dup: have.has(k), on: !!preCheck && !have.has(k)});
+  }
+  if (!list.length){ toast('沒有找到任何網址'); return; }
+  PICK = {items: list, q: '', cat: 'misc', src};
+  openDlg(`<div class="dlg-in">${dlgHead(esc(title))}
+    <div class="dlg-b">
+      <input class="input" type="search" placeholder="篩選名稱、網址、資料夾…" data-in="pickQ" aria-label="篩選">
+      <div class="pick-tools"><button class="lnk" data-act="pickAll" data-v="1">全選目前列表</button><button class="lnk" data-act="pickAll" data-v="0">全不選</button>
+        <span class="muted small">共 ${list.length} 個${list.some(x => x.dup) ? `，${list.filter(x => x.dup).length} 個已經在工具庫` : ''}</span></div>
+      <div class="pick" id="pickList">${pickListHtml()}</div>
+    </div>
+    <div class="dlg-f"><label class="f inline">放進<select class="input sm" data-ch="pickCat" data-prev="misc">${catOptions('misc')}</select></label><span class="sp"></span>
+      <button class="btn" data-act="close">取消</button><button class="btn primary" data-act="pickImport" id="pickBtn"></button></div></div>`, 'wide');
+  updPick();
+}
+function pickVisible(){
+  const q = PICK.q.toLowerCase();
+  return PICK.items.filter(it => !q || (it.name + ' ' + it.url + ' ' + (it.folder || '')).toLowerCase().includes(q));
+}
+function pickListHtml(){
+  const groups = new Map();
+  for (const it of pickVisible()){ const g = it.folder || ''; if (!groups.has(g)) groups.set(g, []); groups.get(g).push(it); }
+  if (!groups.size) return '<div class="empty">沒有符合的網址</div>';
+  return [...groups].map(([g, its]) => (g ? `<div class="pick-g"><span class="ell">${esc(g)}</span><span class="muted num">${its.length}</span><span class="sp"></span><button class="lnk" data-act="pickFolder" data-v="${esc(g)}">全選這個資料夾</button></div>` : '')
+    + its.map(it => `<label class="pick-it${it.dup ? ' dup' : ''}"><input type="checkbox" data-pick="${it.i}"${it.on ? ' checked' : ''}${it.dup ? ' disabled' : ''}><span class="min0"><b>${esc(it.name)}</b><small>${esc(prettyUrl(it.url))}${it.dup ? '・已在工具庫' : ''}</small></span></label>`).join('')).join('');
+}
+function updPick(){
+  const n = PICK.items.filter(x => x.on).length, b = $('#pickBtn');
+  if (b){ b.textContent = n ? `加入 ${n} 個` : '請勾選要加入的'; b.disabled = !n; }
+}
+function pickImport(){
+  const now = Date.now();
+  const add = PICK.items.filter(x => x.on).map((it, k) => cleanTool({
+    id: uid() + k, name: it.name || nameFromUrl(it.url), url: it.url, desc: it.desc || '', cat: PICK.cat,
+    kind: ghRepo(it.url) ? 'oss' : 'web', status: '', tags: it.folder ? [it.folder.split(' / ').pop()] : [],
+    src: PICK.src || '', added: today(), updated: now
+  })).filter(Boolean);
+  S.tools.push(...add);
+  UI.cat = 'all'; UI.status = 'all'; UI.q = ''; $('#q').value = '';
+  S.prefs.sort = 'added'; save();
+  closeDlg(() => {
+    if (route !== 'home') location.hash = '#/'; else refresh();
+    toast(`已加入 ${add.length} 個工具（排序改成「最近加入」）`);
+  });
+}
+function parseBookmarks(html){
+  const doc = new DOMParser().parseFromString(html, 'text/html');
+  const skip = /^(書籤列|書籤工具列|其他書籤|行動裝置書籤|我的最愛列|Bookmarks bar|Bookmarks Bar|Other bookmarks|Mobile bookmarks|Favorites bar|Bookmarks Toolbar|Bookmarks Menu)$/i;
+  const out = [];
+  doc.querySelectorAll('a[href]').forEach(a => {
+    const url = fixUrl(a.getAttribute('href'));
+    if (!url) return;
+    const path = [];
+    for (let el = a.parentElement; el; el = el.parentElement){
+      if (el.tagName !== 'DL') continue;
+      let h = null;
+      const p = el.parentElement;
+      if (p && p.tagName === 'DT') h = [...p.children].find(x => x.tagName === 'H3') || null;
+      if (!h && el.previousElementSibling && el.previousElementSibling.tagName === 'H3') h = el.previousElementSibling;
+      if (h){ const n = h.textContent.trim(); if (n && !skip.test(n)) path.unshift(n); }
+    }
+    out.push({url, name: (a.textContent || '').trim().slice(0,120) || nameFromUrl(url), folder: path.join(' / ')});
+  });
+  return out;
+}
+function parsePaste(text){
+  const out = [];
+  for (const line of String(text).split(/\r?\n/)){
+    const m = line.match(/https?:\/\/[^\s<>"'）)」]+/i) || line.match(/(?:^|\s)((?:[a-z0-9-]+\.)+[a-z]{2,}(?:\/[^\s]*)?)/i);
+    if (!m) continue;
+    const raw = m[1] || m[0], url = fixUrl(raw);
+    if (!url) continue;
+    const name = line.replace(raw, '').replace(/^[\s\-–—:：|｜•*\d.、]+|[\s\-–—:：|｜]+$/g, '').trim();
+    out.push({url, name: name.slice(0,120) || nameFromUrl(url)});
+  }
+  return out;
+}
+
+/* ========== 同步連結、備份 ========== */
+function b64url(bytes){ let s = ''; for (let i = 0; i < bytes.length; i += 0x8000) s += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000)); return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''); }
+async function pack(obj){
+  const data = new TextEncoder().encode(JSON.stringify(obj));
+  if ('CompressionStream' in window){
+    const st = new Blob([data]).stream().pipeThrough(new CompressionStream('deflate-raw'));
+    return 'z' + b64url(new Uint8Array(await new Response(st).arrayBuffer()));
+  }
+  return 'j' + b64url(data);
+}
+async function unpack(str){
+  let b = str.slice(1).replace(/-/g,'+').replace(/_/g,'/');
+  while (b.length % 4) b += '=';
+  let data = Uint8Array.from(atob(b), c => c.charCodeAt(0));
+  if (str[0] === 'z'){
+    const st = new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
+    data = new Uint8Array(await new Response(st).arrayBuffer());
+  } else if (str[0] !== 'j') throw new Error('bad');
+  return JSON.parse(new TextDecoder().decode(data));
+}
+async function makeSyncLink(){
+  const payload = {v:1, tools: S.tools.map(({opens, lastOpen, ...t}) => ({...t, opens, lastOpen})), cats: S.cats, deleted: S.deleted};
+  let link;
+  try { link = location.origin + location.pathname + '#sync=' + await pack(payload); }
+  catch(e){ toast('產生連結失敗，請改用備份檔'); return; }
+  const kb = Math.ceil(link.length / 1024), local = location.protocol === 'file:';
+  openDlg(`<div class="dlg-in">${dlgHead('同步連結')}
+    <div class="dlg-b">
+      <p>把這個連結傳給自己（LINE 的 Keep、Email 都可以），在另一台裝置用瀏覽器打開，就會把這邊的 ${S.tools.length} 個工具合併過去。</p>
+      ${local ? '<p class="hint warn" style="margin:0">現在是從電腦檔案直接開的，這個連結在別台裝置打不開。等 APP 放上網路（GitHub Pages）後再用。</p>' : ''}
+      <textarea class="input linkbox" readonly aria-label="同步連結" id="syncBox">${esc(link)}</textarea>
+      <p class="muted small">連結裡就是整份清單（約 ${kb} KB），不會經過任何伺服器。只傳給自己，不要貼到公開的地方。${kb > 60 ? '清單很大，某些 App 可能會截斷連結，失敗的話改用備份檔。' : ''}</p>
+    </div>
+    <div class="dlg-f"><span class="sp"></span>${navigator.share ? `<button class="btn" data-act="shareLink">${I.share}分享</button>` : ''}<button class="btn primary" data-act="copySync">${I.copy}複製連結</button></div></div>`);
+}
+let SYNC = null;
+async function syncPrompt(data){
+  try { SYNC = await unpack(data); } catch(e){ toast('同步連結不完整，請重新複製一次'); return; }
+  const n = Array.isArray(SYNC.tools) ? SYNC.tools.length : 0;
+  openDlg(`<div class="dlg-in">${dlgHead('從另一台裝置同步')}
+    <div class="dlg-b"><p>這個連結裡有 <b>${n}</b> 個工具，要合併到這台裝置嗎？</p>
+      <p class="muted small">兩邊新增的都會保留；同一個工具以比較新的修改為準；在另一台刪掉的，這邊也會刪掉。</p></div>
+    <div class="dlg-f"><span class="sp"></span><button class="btn" data-act="close">先不要</button><button class="btn primary" data-act="doSync">合併</button></div></div>`);
+}
+function mergeToast(r){ toast(`同步完成：新增 ${r.added}、更新 ${r.updated}${r.removed ? `、刪除 ${r.removed}` : ''}`); }
+function download(name, text, type){
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([text], {type}));
+  a.download = name; document.body.appendChild(a); a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+}
+async function exportJson(){
+  const name = `工具庫備份-${today()}.json`, text = JSON.stringify(exportPayload(), null, 1);
+  let done = false;
+  if (coarse && navigator.canShare){
+    const file = new File([text], name, {type:'application/json'});
+    if (navigator.canShare({files:[file]})){
+      try { await navigator.share({files:[file], title:name}); done = true; }
+      catch(e){ if (e.name === 'AbortError') return; }
+    }
+  }
+  if (!done) download(name, text, 'application/json');
+  S.prefs.lastBackup = today(); save();
+  if (route === 'settings') renderSettings();
+  toast('已匯出備份檔');
+}
+function pickFile(mode){
+  const f = $('#fileIn');
+  f.dataset.mode = mode;
+  f.accept = mode === 'bm' ? '.html,.htm,text/html' : '.json,application/json';
+  f.value = '';
+  f.click();
+}
+async function onFile(input){
+  const file = input.files && input.files[0];
+  if (!file) return;
+  let text;
+  try { text = await file.text(); } catch(e){ toast('讀不到這個檔案'); return; }
+  if (input.dataset.mode === 'bm'){
+    const items = parseBookmarks(text);
+    if (!items.length){ toast('這個檔案裡沒有書籤，請選瀏覽器匯出的 .html 書籤檔'); return; }
+    openPicker(items, `挑選要加入的書籤（${items.length} 個）`, false, '瀏覽器書籤');
+  } else {
+    let obj;
+    try { obj = JSON.parse(text); } catch(e){ toast('這不是工具庫的備份檔'); return; }
+    if (!obj || !Array.isArray(obj.tools)){ toast('這不是工具庫的備份檔'); return; }
+    mergeToast(mergeIn(obj)); refresh();
+  }
+}
+function toMarkdown(){
+  const mdEsc = s => String(s).replace(/([\[\]])/g, '\\$1');
+  let md = `# 我的工具庫\n\n匯出於 ${today()}，共 ${S.tools.length} 個工具\n`;
+  for (const c of S.cats){
+    const ts = S.tools.filter(t => t.cat === c.id).sort(SORTS.name);
+    if (!ts.length) continue;
+    md += `\n## ${c.name}\n\n` + ts.map(t => `- [${mdEsc(t.name)}](${t.url})${t.desc ? ' — ' + t.desc : ''}`).join('\n') + '\n';
+  }
+  return md;
+}
+async function copyText(text, msg='已複製'){
+  try { await navigator.clipboard.writeText(text); toast(msg); }
+  catch(e){
+    const ta = document.createElement('textarea');
+    ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    (dlg.open ? dlg : document.body).appendChild(ta); ta.select();
+    try { document.execCommand('copy'); toast(msg); } catch(e2){ toast('複製失敗，請手動選取'); }
+    ta.remove();
+  }
+}
+function restoreSeeds(){
+  let n = 0;
+  for (const c of CATS0) if (!S.cats.some(x => x.id === c.id)) S.cats.push({...c, u: Date.now()});
+  for (const s of SEED){
+    if (byId(s.id) || S.tools.some(t => normUrl(t.url) === normUrl(s.url))) continue;
+    delete S.deleted[s.id];
+    S.tools.push(cleanTool({...s, added: SEED_DATE, updated: Date.now()}));
+    n++;
+  }
+  ensureCats(S); save(); refresh();
+  toast(n ? `加回 ${n} 個工具` : '預載的工具都還在');
+}
+async function ghAll(btn){
+  const list = S.tools.filter(t => ghRepo(t.url));
+  if (!list.length){ toast('沒有 GitHub 專案'); return; }
+  btn.disabled = true;
+  let ok = 0;
+  for (const [i, t] of list.entries()){
+    btn.textContent = `更新中 ${i + 1}／${list.length}…`;
+    try { const r = await fetchGh(ghRepo(t.url)); t.gh = r.gh; if (!t.desc && r.desc) t.desc = r.desc; ok++; }
+    catch(e){ toast(e.message); break; }
+  }
+  save(); refresh();
+  if (ok === list.length) toast(`已更新 ${ok} 個 GitHub 專案`);
+}
+
+/* ========== 設定頁 ========== */
+function bookmarklet(){
+  const app = location.origin + location.pathname;
+  return "javascript:(function(){var d=document.querySelector('meta[name=description]');window.open('" + app + "#add='+encodeURIComponent(JSON.stringify({u:location.href,t:document.title,d:d?d.content:''})),'_blank')})()";
+}
+function renderSettings(){
+  const cnt = {};
+  for (const t of S.tools) cnt[t.cat] = (cnt[t.cat] || 0) + 1;
+  const ios = isIOS();
+  $('#settings').innerHTML = `
+  <div class="head s-head"><a class="ico" href="#/" aria-label="返回工具列表">${I.back}</a><h1>設定與同步</h1></div>
+  <div class="sgrid">
+    <section class="card s">
+      <h2>手機和電腦同步</h2>
+      <p class="muted">資料只存在這台裝置的瀏覽器裡，不會上傳到任何伺服器。想讓兩邊一樣，就用下面任一種方式把清單帶過去，另一邊會<b>合併</b>：兩邊新增的都保留，比較新的修改會蓋過舊的，這邊刪掉的那邊也會刪掉。</p>
+      <div class="btns"><button class="btn primary" data-act="syncLink">${I.link}產生同步連結</button><button class="btn" data-act="exportJson">${I.down}匯出備份檔</button><button class="btn" data-act="importJson">${I.up}匯入備份檔</button></div>
+      <p class="muted small">${S.prefs.lastBackup ? `上次匯出：${S.prefs.lastBackup}` : '還沒有匯出過備份。換手機、清除瀏覽器資料之前，記得先匯出。'}</p>
+    </section>
+    <section class="card s">
+      <h2>加入更多工具</h2>
+      <div class="opt"><div><b>匯入瀏覽器書籤</b><p class="muted small">Chrome／Edge：書籤管理員 → 右上角 ⋮ → 匯出書籤，存成 .html 再選它。可以只挑想要的。</p></div><button class="btn" data-act="importBm">選擇檔案</button></div>
+      <div class="opt"><div><b>一次貼上多個網址</b><p class="muted small">一行一個，前面可以寫名稱，例如「CyberChef https://gchq.github.io/CyberChef/」。</p></div><button class="btn" data-act="pasteMany">貼上</button></div>
+      <div class="opt"><div><b>還原預載清單</b><p class="muted small">把整理好的 ${SEED.length} 個工具加回來，刪掉的也會恢復，不會動到你自己加的。</p></div><button class="btn" data-act="restore">還原</button></div>
+    </section>
+    <section class="card s">
+      <h2>看到好工具，快速收藏</h2>
+      ${installEvt ? `<div class="opt"><div><b>安裝成 App</b><p class="muted small">放到桌面或主畫面，沒網路也能開。</p></div><button class="btn primary" data-act="install">${I.down}安裝</button></div>` : ''}
+      <div class="opt"><div><b>電腦：書籤列小按鈕</b><p class="muted small">把右邊的按鈕<b>拖到</b>瀏覽器的書籤列。之後在任何網站按它，就會打開新增視窗，網址和標題自動帶入。</p></div><a class="btn bm" href="${esc(bookmarklet())}" data-act="bmHint">＋ 收進工具庫</a></div>
+      <div class="opt"><div><b>Android：分享選單</b><p class="muted small">先安裝成 App。之後在 Chrome 或其他 App 按「分享」→ 選「工具庫」。</p></div></div>
+      <div class="opt"><div><b>iPhone：加入主畫面</b><p class="muted small">用 Safari 打開 → 分享 → 加入主畫面。iOS 不能分享到網頁 App，看到好工具先複製網址，再按＋，網址欄旁邊有「貼上」。${ios && !isStandalone() ? '<br><b>你現在還沒加入主畫面。</b>' : ''}</p></div></div>
+    </section>
+    <section class="card s">
+      <h2>分類</h2>
+      <div class="cats">${S.cats.map(c => `<div class="cat-r"><i class="dot" style="${hs(c)}"></i><input class="input sm" value="${esc(c.name)}" data-cat-name="${esc(c.id)}" maxlength="30" aria-label="分類名稱"${c.id === 'misc' ? ' readonly' : ''}><span class="muted small num">${cnt[c.id] || 0}</span>${c.id === 'misc' ? '<span class="ico-sp"></span>' : `<button class="ico" data-act="catDel" data-v="${esc(c.id)}" aria-label="刪除分類 ${esc(c.name)}">${I.trash}</button>`}</div>`).join('')}</div>
+      <div class="btns"><button class="btn sm" data-act="catAdd">${I.plus}新增分類</button></div>
+      <p class="muted small">改名字直接在框裡改。刪除分類時，裡面的工具會移到「未分類」。</p>
+    </section>
+    <section class="card s">
+      <h2>匯出與外觀</h2>
+      <div class="btns"><button class="btn" data-act="mdCopy">${I.copy}複製成 Markdown 清單</button><button class="btn" data-act="ghAll">${I.star}更新 GitHub 星數</button></div>
+      <div class="opt"><div><b>外觀</b></div><div class="seg">${[['auto','跟隨系統'],['light','淺色'],['dark','深色']].map(([k, l]) => `<button class="${S.prefs.theme === k ? 'on' : ''}" data-act="theme" data-v="${k}" aria-pressed="${S.prefs.theme === k}">${l}</button>`).join('')}</div></div>
+      <div class="opt"><div><b>清除全部資料</b><p class="muted small">刪掉這台裝置上的所有工具，無法復原。建議先匯出備份。</p></div><button class="btn danger" data-act="clearAll">清除</button></div>
+    </section>
+  </div>
+  <p class="muted small foot">工具庫・共 ${S.tools.length} 個工具・資料只存在這台裝置${coarse ? '' : '・快捷鍵：/ 搜尋、N 新增、Esc 關閉、在搜尋框按 Enter 直接開第一個結果'}</p>`;
+}
+
+/* ========== 主題、安裝 ========== */
+function applyTheme(){
+  document.documentElement.dataset.theme = S.prefs.theme;
+  const dark = S.prefs.theme === 'dark' || (S.prefs.theme === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches);
+  $('meta[name=theme-color]').content = dark ? '#121214' : '#f4f4f1';
+}
+matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', applyTheme);
+let installEvt = null;
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; renderSide(); if (route === 'settings') renderSettings(); });
+addEventListener('appinstalled', () => { installEvt = null; renderSide(); toast('已安裝'); });
+
+let toastT;
+function toast(msg, act){
+  const t = $('#toast');
+  t.innerHTML = `<span>${esc(msg)}</span>` + (act ? `<button type="button">${esc(act.label)}</button>` : '');
+  if (act) t.querySelector('button').onclick = () => { act.fn(); t.classList.remove('show'); };
+  t.classList.add('show');
+  clearTimeout(toastT);
+  toastT = setTimeout(() => t.classList.remove('show'), act ? 6000 : 2200);
+}
+
+/* ========== 事件 ========== */
+document.addEventListener('click', async e => {
+  const el = e.target.closest('[data-act]');
+  if (!el) return;
+  const a = el.dataset.act, id = el.dataset.id, v = el.dataset.v;
+  const t = id ? byId(id) : null;
+  switch (a){
+    case 'open': countOpen(id); return;  // 不擋預設行為，連結照常開新分頁
+    case 'detail': openDetail(id); break;
+    case 'new': openEdit(null); break;
+    case 'newQ': openEdit(null, {name: UI.q.trim()}); break;
+    case 'edit': openEdit(id); break;
+    case 'backDetail': openDetail(id); break;
+    case 'close': closeDlg(); break;
+    case 'pin':
+      e.stopPropagation();
+      if (!t) break;
+      t.pin = !t.pin; t.updated = Date.now(); save();
+      if (dlg.open && dlg.classList.contains('detail')) openDetail(id);
+      refresh(); break;
+    case 'setStatus':
+      if (!t) break;
+      t.status = t.status === v ? '' : v; t.updated = Date.now(); save();
+      openDetail(id); refresh(); break;
+    case 'copy': if (t) copyText(t.url, '已複製連結'); break;
+    case 'share': if (t) navigator.share({title: t.name, text: t.desc || t.name, url: t.url}).catch(() => {}); break;
+    case 'del': delTool(id); break;
+    case 'goCat': closeDlg(() => setCat(v)); break;
+    case 'tagSearch':
+      UI.q = v; UI.cat = 'all'; UI.status = 'all'; $('#q').value = v;
+      closeDlg(() => { if (route !== 'home') location.hash = '#/'; else refresh(); });
+      break;
+    case 'cat': setCat(v); break;
+    case 'st': UI.status = v; renderHome(); break;
+    case 'view': S.prefs.view = v; save(); renderHome(); break;
+    case 'clearF': UI.q = ''; UI.status = 'all'; UI.cat = 'all'; $('#q').value = ''; refresh(); break;
+    case 'segPick': {
+      const f = el.closest('form'), name = el.dataset.for;
+      f.elements[name].value = v;
+      $$(`[data-for="${name}"]`, f).forEach(b => { b.classList.toggle('on', b === el); b.setAttribute('aria-pressed', b === el); });
+      break;
+    }
+    case 'tagAdd': {
+      const inp = el.closest('form').elements.tags, cur = splitTags(inp.value);
+      if (!cur.includes(v)) inp.value = [...cur, v].join(', ');
+      el.remove(); break;
+    }
+    case 'pasteUrl': {
+      const f = el.closest('form');
+      try {
+        const txt = await navigator.clipboard.readText();
+        const m = txt.match(/https?:\/\/\S+/);
+        f.elements.url.value = m ? m[0] : txt.trim();
+        urlChanged(f.elements.url); autofill(true);
+      } catch(err){ toast('沒辦法讀剪貼簿，請長按網址欄貼上'); }
+      break;
+    }
+    case 'autofill': autofill(false); break;
+    case 'ghFetch': {
+      if (!t) break;
+      el.textContent = '查詢中…';
+      try { const r = await fetchGh(ghRepo(t.url)); t.gh = r.gh; if (!t.desc && r.desc){ t.desc = r.desc; t.updated = Date.now(); } save(); if (dlg.open) openDetail(id); refresh(); }
+      catch(err){ toast(err.message); el.textContent = '重試'; }
+      break;
+    }
+    case 'install':
+      if (installEvt){ installEvt.prompt(); const r = await installEvt.userChoice.catch(() => null); if (r && r.outcome === 'accepted') installEvt = null; renderSide(); if (route === 'settings') renderSettings(); }
+      break;
+    case 'syncLink': makeSyncLink(); break;
+    case 'copySync': copyText($('#syncBox').value, '已複製同步連結'); break;
+    case 'shareLink': navigator.share({title:'工具庫同步連結', url: $('#syncBox').value}).catch(() => {}); break;
+    case 'doSync': if (SYNC){ const r = mergeIn(SYNC); SYNC = null; closeDlg(); refresh(); mergeToast(r); } break;
+    case 'exportJson': exportJson(); break;
+    case 'importJson': pickFile('json'); break;
+    case 'importBm': pickFile('bm'); break;
+    case 'pasteMany':
+      openDlg(`<div class="dlg-in">${dlgHead('一次貼上多個網址')}<div class="dlg-b"><textarea class="input" id="pasteBox" rows="10" placeholder="一行一個網址，前面可以寫名稱&#10;例如：CyberChef https://gchq.github.io/CyberChef/"></textarea></div>
+        <div class="dlg-f"><span class="sp"></span><button class="btn" data-act="close">取消</button><button class="btn primary" data-act="parsePaste">下一步</button></div></div>`);
+      if (!coarse) $('#pasteBox').focus();
+      break;
+    case 'parsePaste': {
+      const items = parsePaste($('#pasteBox').value);
+      if (!items.length){ toast('沒有找到網址'); break; }
+      openPicker(items, `確認要加入的網址（${items.length} 個）`, true, '');
+      break;
+    }
+    case 'pickAll': { const on = v === '1'; pickVisible().forEach(it => { if (!it.dup) it.on = on; }); $('#pickList').innerHTML = pickListHtml(); updPick(); break; }
+    case 'pickFolder': { e.preventDefault(); PICK.items.forEach(it => { if (it.folder === v && !it.dup) it.on = true; }); $('#pickList').innerHTML = pickListHtml(); updPick(); break; }
+    case 'pickImport': pickImport(); break;
+    case 'restore': restoreSeeds(); break;
+    case 'mdCopy': copyText(toMarkdown(), '已複製 Markdown 清單'); break;
+    case 'ghAll': ghAll(el); break;
+    case 'theme': S.prefs.theme = v; save(); applyTheme(); renderSettings(); break;
+    case 'bmHint': e.preventDefault(); toast('請用滑鼠把這個按鈕拖到書籤列'); break;
+    case 'catAdd': if (newCat()) renderSettings(); break;
+    case 'catDel': {
+      const c = cat(v), n = S.tools.filter(x => x.cat === v).length;
+      if (n && !confirm(`刪除分類「${c.name}」？裡面的 ${n} 個工具會移到「未分類」。`)) break;
+      S.tools.forEach(x => { if (x.cat === v){ x.cat = 'misc'; x.updated = Date.now(); } });
+      S.cats = S.cats.filter(x => x.id !== v);
+      if (UI.cat === v) UI.cat = 'all';
+      ensureCats(S); save(); refresh(); break;
+    }
+    case 'clearAll':
+      if (!confirm('確定要清除這台裝置上的全部工具嗎？這個動作無法復原。')) break;
+      S = fresh(false); S.prefs.theme = document.documentElement.dataset.theme || 'auto';
+      UI.cat = 'all'; save(); location.hash = '#/'; refresh(); toast('已清除'); break;
+  }
+});
+document.addEventListener('submit', e => {
+  const f = e.target;
+  if (f.dataset.form === 'edit'){ e.preventDefault(); saveEdit(f); }
+});
+document.addEventListener('input', e => {
+  const t = e.target;
+  if (t.id === 'q'){ UI.q = t.value; renderHome(); }
+  else if (t.dataset.in === 'pickQ'){ PICK.q = t.value; $('#pickList').innerHTML = pickListHtml(); }
+  else if (t.name === 'url' && t.form && t.form.dataset.form === 'edit') urlChanged(t);
+});
+document.addEventListener('paste', e => {
+  const t = e.target;
+  if (t.name === 'url' && t.form && t.form.dataset.form === 'edit') setTimeout(() => { if (!t.form.elements.name.value.trim() || ghRepo(fixUrl(t.value))) autofill(true); }, 0);
+});
+document.addEventListener('focusout', e => {
+  const t = e.target;
+  if (t.name === 'url' && t.form && t.form.dataset.form === 'edit' && t.value && !t.form.elements.name.value.trim()) autofill(true);
+});
+document.addEventListener('change', e => {
+  const t = e.target;
+  if (t.id === 'sort'){ S.prefs.sort = t.value; save(); renderHome(); }
+  else if (t.id === 'fileIn') onFile(t);
+  else if (t.dataset.pick != null){ PICK.items[+t.dataset.pick].on = t.checked; updPick(); }
+  else if (t.tagName === 'SELECT' && (t.dataset.ch === 'pickCat' || (t.name === 'cat' && t.form && t.form.dataset.form === 'edit'))){
+    if (t.value === '__new'){
+      const c = newCat();
+      t.innerHTML = catOptions(c ? c.id : t.dataset.prev);
+      t.value = c ? c.id : t.dataset.prev;
+    }
+    t.dataset.prev = t.value;
+    if (t.dataset.ch === 'pickCat') PICK.cat = t.value;
+  }
+  else if (t.dataset.catName){
+    const c = S.cats.find(x => x.id === t.dataset.catName), name = t.value.trim().slice(0,30);
+    if (c && name && name !== c.name){ c.name = name; c.u = Date.now(); save(); renderSide(); toast('已改名'); }
+    else if (c) t.value = c.name;
+  }
+});
+document.addEventListener('keydown', e => {
+  if (dlg.open) return;
+  const tg = e.target, tag = (tg.tagName || '').toLowerCase();
+  if (tg.id === 'q'){
+    if (e.key === 'Enter'){
+      e.preventDefault();
+      if (coarse){ tg.blur(); return; }
+      const first = filtered(tokens(UI.q))[0];
+      if (first){ window.open(first.url, '_blank', 'noopener'); countOpen(first.id); }
+    } else if (e.key === 'Escape'){
+      if (UI.q){ tg.value = ''; UI.q = ''; renderHome(); } else tg.blur();
+    }
+    return;
+  }
+  if (tag === 'input' || tag === 'textarea' || tag === 'select' || tg.isContentEditable || e.ctrlKey || e.metaKey || e.altKey) return;
+  if (e.key === '/'){ e.preventDefault(); if (route !== 'home') location.hash = '#/'; setTimeout(() => $('#q').focus(), 0); }
+  else if (e.key === 'n' || e.key === 'N'){ e.preventDefault(); openEdit(null); }
+  else if (e.key === 'Enter' && tg.matches && tg.matches('.card,.row')){ e.preventDefault(); openDetail(tg.dataset.id); }
+});
+addEventListener('storage', e => { if (e.key === KEY){ S = load(); applyTheme(); refresh(); } });
+
+/* ========== 路由與啟動 ========== */
+function clearHash(){ history.replaceState(history.state, '', location.pathname + location.search); }
+function prefillFrom(u, t, d){
+  const url = fixUrl(u) || '';
+  const pre = {url};
+  t = String(t || '').trim(); d = String(d || '').trim();
+  const repo = url && ghRepo(url);
+  if (repo){
+    pre.kind = 'oss'; pre.name = repo.split('/')[1];
+    const m = t.match(/^(?:GitHub - )?[\w.-]+\/[\w.-]+: (.+)$/);
+    if (m) pre.desc = m[1].slice(0, 300); else if (d) pre.desc = d.slice(0, 300);
+  } else {
+    if (t) pre.name = (t.replace(/\s+[|｜–—-]\s+[^|｜–—-]{1,40}$/, '').trim() || t).slice(0, 80);
+    if (d) pre.desc = d.slice(0, 200);
+  }
+  return pre;
+}
+function go(){
+  const h = location.hash;
+  if (h.startsWith('#add=')){
+    let p = {};
+    try { p = JSON.parse(decodeURIComponent(h.slice(5))); } catch(e){}
+    clearHash(); go();
+    openEdit(null, prefillFrom(p.u, p.t, p.d));
+    return;
+  }
+  if (h.startsWith('#sync=')){ const data = h.slice(6); clearHash(); go(); syncPrompt(data); return; }
+  if (h === '#new'){ clearHash(); go(); openEdit(null); return; }
+  route = h === '#/settings' ? 'settings' : 'home';
+  $('#home').hidden = route !== 'home';
+  $('#settings').hidden = route !== 'settings';
+  document.body.dataset.route = route;
+  refresh();
+  window.scrollTo(0, 0);
+}
+addEventListener('hashchange', () => { if (!dlg.open || location.hash.startsWith('#add=') || location.hash.startsWith('#sync=')) go(); });
+function launchParams(){
+  const p = new URLSearchParams(location.search);
+  if (!(p.has('url') || p.has('text') || p.has('title'))) return;
+  const text = p.get('text') || '';
+  const url = p.get('url') || (text.match(/https?:\/\/\S+/) || [''])[0];
+  history.replaceState(null, '', location.pathname + location.hash);
+  openEdit(null, prefillFrom(url, p.get('title') || text.replace(url, '').trim(), ''));
+}
+
+$('#mBrand').innerHTML = LOGO + '<span>工具庫</span>';
+$('#mGear').innerHTML = I.gear;
+$('#addBtn').innerHTML = I.plus + '新增工具';
+$('#fab').innerHTML = I.plus;
+$('#searchIco').innerHTML = I.search;
+$('#searchIco').style.display = 'flex';
+applyTheme();
+if (!localStorage.getItem(KEY)) save();
+go();
+launchParams();
+if (navigator.storage && navigator.storage.persist) navigator.storage.persisted().then(p => { if (!p) navigator.storage.persist(); }).catch(() => {});
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(() => {});
+</script>
+</body>
+</html>
