@@ -465,7 +465,8 @@ const I = {
   back: SVG('<path d="M15 5l-7 7 7 7"/>'),
   down: SVG('<path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M5 20h14"/>'),
   up: SVG('<path d="M12 20V9"/><path d="M7 14l5-5 5 5"/><path d="M5 4h14"/>'),
-  link: SVG('<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>')
+  link: SVG('<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>'),
+  paste: SVG('<path d="M9 5H6v15h12V5h-3"/><rect x="9" y="3" width="6" height="4" rx="1"/>')
 };
 const LOGO = '<svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#4f46e5"/><rect x="14" y="14" width="16" height="16" rx="4" fill="#fff"/><rect x="34" y="14" width="16" height="16" rx="4" fill="#fbbf24"/><rect x="14" y="34" width="16" height="16" rx="4" fill="#fff"/><rect x="34" y="34" width="16" height="16" rx="4" fill="#fff"/></svg>';
 
@@ -611,15 +612,18 @@ const hs = c => `--h:${c.h};--s:${c.s === 0 ? 0 : 65}%`;
 const tile = (t, size='') => `<span class="tile ${size}" style="${hs(cat(t.cat))}" aria-hidden="true">${esc(initial(t.name))}</span>`;
 
 /* ========== 合併（同步、匯入共用） ========== */
+// 分類的刪除記錄也放在 deleted，用 cat: 開頭跟工具分開
+const catGone = c => c.id !== 'misc' && (S.deleted['cat:' + c.id] || 0) >= c.u;
 function mergeIn(raw){
   const inc = cleanState(raw);
   let added = 0, updated = 0;
+  for (const [id, ts] of Object.entries(inc.deleted)) S.deleted[id] = Math.max(S.deleted[id] || 0, ts);
   for (const c of inc.cats){
     const L = S.cats.find(x => x.id === c.id);
     if (!L) S.cats.push(c);
-    else if (c.u > L.u){ L.name = c.name; L.u = c.u; }
+    else if (c.u > L.u){ L.name = c.name; L.h = c.h; L.u = c.u; }
   }
-  for (const [id, ts] of Object.entries(inc.deleted)) S.deleted[id] = Math.max(S.deleted[id] || 0, ts);
+  S.cats = S.cats.filter(c => !catGone(c));
   for (const t of inc.tools){
     if ((S.deleted[t.id] || 0) >= t.updated) continue;
     let L = byId(t.id);
@@ -632,7 +636,11 @@ function mergeIn(raw){
   }
   const before = S.tools.length;
   S.tools = S.tools.filter(t => !((S.deleted[t.id] || 0) >= t.updated));
-  ensureCats(S); save();
+  // 分類已經刪掉的工具移到「未分類」，不然 ensureCats 會把分類生回來
+  for (const t of S.tools) if (S.deleted['cat:' + t.cat] && !S.cats.some(c => c.id === t.cat)) t.cat = 'misc';
+  ensureCats(S);
+  if (!['all','pin','recent'].includes(UI.cat) && !S.cats.some(c => c.id === UI.cat)) UI.cat = 'all';
+  save();
   return {added, updated, removed: before - S.tools.length};
 }
 function exportPayload(){ return {app:'tool-library', v:1, exported: new Date().toISOString(), tools:S.tools, cats:S.cats, deleted:S.deleted}; }
@@ -804,9 +812,19 @@ window.addEventListener('popstate', () => {
 });
 const dlgHead = (title, extra='') => `<div class="dlg-h">${extra || `<h2>${title}</h2>`}<button type="button" class="ico" data-act="close" aria-label="關閉">${I.x}</button></div>`;
 
+// 網址遇到空白、引號、中文標點就結束；結尾的英文標點和沒配對的 ) 也不算
+const NOTE_URL = /(https?:\/\/[^\s<>"`，。、；：！？（）「」『』【】《》…]+)/;
+function linkify(s){
+  return s.split(NOTE_URL).map((part, i) => {
+    if (!(i % 2)) return esc(part);
+    const trim = u => u.replace(/[.,;:!?']+$/, '');
+    let url = trim(part);
+    while (url.endsWith(')') && url.split(')').length > url.split('(').length) url = trim(url.slice(0, -1));
+    return `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(url)}</a>` + esc(part.slice(url.length));
+  }).join('');
+}
 function noteHtml(s){
-  return esc(s).replace(/`([^`\n]+)`/g, '<code>$1</code>')
-    .replace(/https?:\/\/[^\s<]+/g, m => `<a href="${m}" target="_blank" rel="noopener noreferrer">${m}</a>`);
+  return String(s ?? '').split(/`([^`\n]+)`/).map((part, i) => i % 2 ? `<code>${linkify(part)}</code>` : linkify(part)).join('');
 }
 function openDetail(id){
   const t = byId(id);
@@ -1091,16 +1109,31 @@ async function makeSyncLink(){
   const kb = Math.ceil(link.length / 1024), local = location.protocol === 'file:';
   openDlg(`<div class="dlg-in">${dlgHead('同步連結')}
     <div class="dlg-b">
-      <p>把這個連結傳給自己（LINE 的 Keep、Email 都可以），在另一台裝置用瀏覽器打開，就會把這邊的 ${S.tools.length} 個工具合併過去。</p>
+      <p>把這個連結傳給自己（LINE 的 Keep、Email 都可以），就能把這邊的 ${S.tools.length} 個工具合併到另一台裝置。</p>
+      <p class="muted small"><b>裝成 App 的（尤其是 iPhone）</b>：複製連結，打開工具庫 →「設定與同步」→「貼上同步連結」。直接點連結會合併到瀏覽器那一份，不是 App。<br><b>用瀏覽器開的</b>：直接點連結就好。</p>
       ${local ? '<p class="hint warn" style="margin:0">現在是從電腦檔案直接開的，這個連結在別台裝置打不開。等 APP 放上網路（GitHub Pages）後再用。</p>' : ''}
       <textarea class="input linkbox" readonly aria-label="同步連結" id="syncBox">${esc(link)}</textarea>
       <p class="muted small">連結裡就是整份清單（約 ${kb} KB），不會經過任何伺服器。只傳給自己，不要貼到公開的地方。${kb > 60 ? '清單很大，某些 App 可能會截斷連結，失敗的話改用備份檔。' : ''}</p>
     </div>
     <div class="dlg-f"><span class="sp"></span>${navigator.share ? `<button class="btn" data-act="shareLink">${I.share}分享</button>` : ''}<button class="btn primary" data-act="copySync">${I.copy}複製連結</button></div></div>`);
 }
+// 貼上的文字可能是整個連結（前面帶說明），或只有 #sync= 後面那段
+function syncData(text){
+  const s = String(text).replace(/\s+/g, '');
+  const m = s.match(/#sync=([zj][\w-]+)/) || s.match(/^([zj][\w-]+)$/);
+  return m ? m[1] : '';
+}
+function openPasteSync(){
+  openDlg(`<div class="dlg-in">${dlgHead('貼上同步連結')}
+    <div class="dlg-b"><p>把另一台裝置產生的同步連結整段貼在這裡。</p>
+      <textarea class="input linkbox" id="syncIn" aria-label="同步連結" placeholder="https://…#sync=…"></textarea>
+      <p class="hint warn" id="syncErr" role="alert"></p></div>
+    <div class="dlg-f"><span class="sp"></span><button class="btn" data-act="close">取消</button><button class="btn primary" data-act="readSync">下一步</button></div></div>`);
+  if (!coarse) $('#syncIn').focus();
+}
 let SYNC = null;
-async function syncPrompt(data){
-  try { SYNC = await unpack(data); } catch(e){ toast('同步連結不完整，請重新複製一次'); return; }
+async function syncPrompt(data, fail=toast){
+  try { SYNC = await unpack(data); } catch(e){ fail('同步連結不完整，請重新複製一次'); return; }
   const n = Array.isArray(SYNC.tools) ? SYNC.tools.length : 0;
   openDlg(`<div class="dlg-in">${dlgHead('從另一台裝置同步')}
     <div class="dlg-b"><p>這個連結裡有 <b>${n}</b> 個工具，要合併到這台裝置嗎？</p>
@@ -1213,7 +1246,7 @@ function renderSettings(){
     <section class="card s">
       <h2>手機和電腦同步</h2>
       <p class="muted">資料只存在這台裝置的瀏覽器裡，不會上傳到任何伺服器。想讓兩邊一樣，就用下面任一種方式把清單帶過去，另一邊會<b>合併</b>：兩邊新增的都保留，比較新的修改會蓋過舊的，這邊刪掉的那邊也會刪掉。</p>
-      <div class="btns"><button class="btn primary" data-act="syncLink">${I.link}產生同步連結</button><button class="btn" data-act="exportJson">${I.down}匯出備份檔</button><button class="btn" data-act="importJson">${I.up}匯入備份檔</button></div>
+      <div class="btns"><button class="btn primary" data-act="syncLink">${I.link}產生同步連結</button><button class="btn" data-act="pasteSync">${I.paste}貼上同步連結</button><button class="btn" data-act="exportJson">${I.down}匯出備份檔</button><button class="btn" data-act="importJson">${I.up}匯入備份檔</button></div>
       <p class="muted small">${S.prefs.lastBackup ? `上次匯出：${S.prefs.lastBackup}` : '還沒有匯出過備份。換手機、清除瀏覽器資料之前，記得先匯出。'}</p>
     </section>
     <section class="card s">
@@ -1335,6 +1368,14 @@ document.addEventListener('click', async e => {
       if (installEvt){ installEvt.prompt(); const r = await installEvt.userChoice.catch(() => null); if (r && r.outcome === 'accepted') installEvt = null; renderSide(); if (route === 'settings') renderSettings(); }
       break;
     case 'syncLink': makeSyncLink(); break;
+    case 'pasteSync': openPasteSync(); break;
+    case 'readSync': {
+      // 對話框開著時 toast 會被蓋住，錯誤直接寫在框裡
+      const fail = m => { const h = $('#syncErr'); if (h) h.textContent = m; };
+      const data = syncData($('#syncIn').value);
+      if (data) syncPrompt(data, fail); else fail('這段文字裡沒有同步連結');
+      break;
+    }
     case 'copySync': copyText($('#syncBox').value, '已複製同步連結'); break;
     case 'shareLink': navigator.share({title:'工具庫同步連結', url: $('#syncBox').value}).catch(() => {}); break;
     case 'doSync': if (SYNC){ const r = mergeIn(SYNC); SYNC = null; closeDlg(); refresh(); mergeToast(r); } break;
@@ -1366,6 +1407,7 @@ document.addEventListener('click', async e => {
       if (n && !confirm(`刪除分類「${c.name}」？裡面的 ${n} 個工具會移到「未分類」。`)) break;
       S.tools.forEach(x => { if (x.cat === v){ x.cat = 'misc'; x.updated = Date.now(); } });
       S.cats = S.cats.filter(x => x.id !== v);
+      S.deleted['cat:' + v] = Date.now();
       if (UI.cat === v) UI.cat = 'all';
       ensureCats(S); save(); refresh(); break;
     }
